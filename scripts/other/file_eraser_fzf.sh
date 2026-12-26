@@ -13,7 +13,7 @@
 #         NOTES: можно было бы прописать в скрипте проверку на наличие fzf и его 
 #               автоматическую установку, но это было бы уже слишком для 2 модуля ;)
 #
-#        AUTHOR: Oleg Sokolov (+7 918 200 111 7), os-sochi@mail.ru
+#        AUTHOR: Oleg Sokolov
 #  ORGANIZATION: Skillbox, Drone Programming
 #       CREATED: 12.05.2024 09:57:23
 #      REVISION:  ---
