@@ -13,7 +13,7 @@
 #         NOTES: можно было заморочиться с интерактивным выбором каталога с использованием
 #                fzf, но это бы выглядело не так олдскульно :)
 #
-#        AUTHOR: Oleg Sokolov, os-sochi@mail.ru
+#        AUTHOR: Oleg Sokolov
 #  ORGANIZATION: Skillbox, Drone Programming
 #       CREATED: 11.05.2024 14:39:04
 #      REVISION:  ---
