@@ -13,7 +13,7 @@
 #         NOTES: можно, конечно, было использовать варианты с du, sed и xargs,
 #                но в задании прописаны find и awk
 #
-#        AUTHOR: Oleg Sokolov (+7 918 200 111 7), os-sochi@mail.ru
+#        AUTHOR: Oleg Sokolov
 #  ORGANIZATION: Skillbox, Drone Programming
 #       CREATED: 12.05.2024 14:01:52
 #      REVISION:  ---
