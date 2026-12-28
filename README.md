@@ -1,4 +1,4 @@
-# 🔧 Bash Scripts Collection
+# 🔩 Bash Scripts Collection
 
 **Automation Toolkit for Developers, Sysadmins & DevOps**
 
