@@ -8,8 +8,7 @@
 #   DESCRIPTION: A small, safe Bash utility for removing ROS 2 packages from a `colcon`
 #   workspace (`src/`, `build/`, `install/`, `log/`) without touching unrelated
 #   packages. Optionally removes matching system (APT) packages and rebuilds the
-#   workspace. Includes an interactive selector: `fzf` if available, otherwise a
-#   built-in numbered menu.
+#   workspace. 
 #
 #       OPTIONS: ---
 #  REQUIREMENTS: ---
