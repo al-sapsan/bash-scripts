@@ -18,7 +18,7 @@
 #        AUTHOR: Oleg Sokolov (Al`Sapsan), 
 #        GITHUB: https://github.com/al-sapsan  
 #       CREATED: 12/26/2026 15:22:20
-#      REVISION:  ---
+#      REVISION: 1
 #===============================================================================
 
 #!/usr/bin/env bash
@@ -50,9 +50,6 @@ CONFIG_FILE="$CONFIG_DIR/lang"
 # ==============================================================================
 # i18n helpers
 # ==============================================================================
-# t KEY — prints the message for the current language.
-# Keys are defined in the associative array MESSAGES below.
-
 declare -A MESSAGES_EN=(
   [banner_title]="ROS 2 WORKSPACE PACKAGE REMOVER"
   [banner_sub]="rm2ws — safe removal of colcon workspace packages"
@@ -70,14 +67,15 @@ declare -A MESSAGES_EN=(
   [nothing_selected]="Nothing selected."
   [menu_workspace]="Workspace: %s"
   [menu_packages]="Packages (%d):"
-  [menu_hint_pick]="Pick a package by number, then choose DONE when finished."
-  [menu_hint_all]="Use ALL to select every package, QUIT to cancel."
+  [menu_hint_pick]="Pick a package by number, then choose DONE (2) when finished."
+  [menu_hint_all]="1 = ALL (select every package), 2 = DONE, 3 = QUIT."
   [menu_all]="--- ALL ---"
   [menu_done]="--- DONE ---"
   [menu_quit]="--- QUIT ---"
   [menu_prompt]="Select> "
   [menu_added]="  + %s (total: %d)"
   [menu_dup]="  (already selected: %s)"
+  [menu_invalid]="Invalid choice. Enter a package number, or 1=ALL, 2=DONE, 3=QUIT."
   [plan_workspace]="Workspace: %s"
   [plan_selected]="Packages selected:"
   [plan_dirs]="Workspace directories to delete:"
@@ -110,10 +108,10 @@ declare -A MESSAGES_EN=(
   [help_opt_debug]="    --debug         Enable 'set -x' for troubleshooting"
   [help_opt_h]="-h, --help          Show this help and exit 0"
   [help_keys_title]="Interactive selector keys:"
-  [help_keys_1]="  Enter a number to toggle a package; repeat for more."
-  [help_keys_2]="  ALL  — select every package."
-  [help_keys_3]="  DONE — confirm the current selection."
-  [help_keys_4]="  QUIT — cancel and exit."
+  [help_keys_1]="  Enter a package number (4, 5, 6, ...) to toggle a package; repeat for more."
+  [help_keys_2]="  1  — ALL: select every package."
+  [help_keys_3]="  2  — DONE: confirm the current selection."
+  [help_keys_4]="  3  — QUIT: cancel and exit."
   [lang_ru_name]="Russian"
   [lang_en_name]="English"
   [list_header]="Packages in %s:"
@@ -136,14 +134,15 @@ declare -A MESSAGES_RU=(
   [nothing_selected]="Ничего не выбрано."
   [menu_workspace]="Рабочее пространство: %s"
   [menu_packages]="Пакеты (%d):"
-  [menu_hint_pick]="Выберите пакет по номеру, затем DONE для завершения."
-  [menu_hint_all]="ALL — выбрать все, QUIT — отмена."
+  [menu_hint_pick]="Выберите пакет по номеру, затем DONE (2) для завершения."
+  [menu_hint_all]="1 = ALL (выбрать все), 2 = DONE, 3 = QUIT."
   [menu_all]="--- ALL ---"
   [menu_done]="--- DONE ---"
   [menu_quit]="--- QUIT ---"
   [menu_prompt]="Выбор> "
   [menu_added]="  + %s (всего: %d)"
   [menu_dup]="  (уже выбран: %s)"
+  [menu_invalid]="Неверный выбор. Введите номер пакета, или 1=ALL, 2=DONE, 3=QUIT."
   [plan_workspace]="Рабочее пространство: %s"
   [plan_selected]="Выбранные пакеты:"
   [plan_dirs]="Каталоги для удаления:"
@@ -172,14 +171,14 @@ declare -A MESSAGES_RU=(
   [help_opt_r]="-r, --rebuild       Пересобрать рабочее пространство после удаления"
   [help_opt_f]="-f, --force         Пропустить запрос подтверждения"
   [help_opt_apt]="    --no-apt        Не трогать системные (APT) пакеты"
-  [help_opt_lang]="    --lang en|ru     Язык интерфейса: то есть для английского: '-- lang en'"
+  [help_opt_lang]="    --lang en|ru     Язык интерфейса: то есть для английского: '--lang en'"
   [help_opt_debug]="    --debug         Включить 'set -x' для отладки"
   [help_opt_h]="-h, --help          Показать справку и выйти с кодом 0"
   [help_keys_title]="Клавиши интерактивного выбора:"
-  [help_keys_1]="  Введите номер, чтобы выбрать пакет; повторяйте для нескольких."
-  [help_keys_2]="  ALL  — выбрать все пакеты."
-  [help_keys_3]="  DONE — подтвердить текущий выбор."
-  [help_keys_4]="  QUIT — отмена и выход."
+  [help_keys_1]="  Введите номер пакета (4, 5, 6, ...) чтобы выбрать пакет; повторяйте для нескольких."
+  [help_keys_2]="  1  — ALL: выбрать все пакеты."
+  [help_keys_3]="  2  — DONE: подтвердить текущий выбор."
+  [help_keys_4]="  3  — QUIT: отмена и выход."
   [lang_ru_name]="Русский"
   [lang_en_name]="English"
   [list_header]="Пакеты в %s:"
@@ -195,11 +194,9 @@ select_messages() {
   fi
 }
 
-# t KEY [printf-args...]
 t() {
   local key="$1"; shift || true
   local fmt="${MESSAGES[$key]:-$key}"
-  # shellcheck disable=SC2059
   printf -- "$fmt" "$@"
 }
 
@@ -232,7 +229,6 @@ print_banner() {
 }
 
 interactive_language_menu() {
-  # Show only when no language was explicitly requested and no saved one exists.
   if [ -r "$CONFIG_FILE" ] && [ -n "$(cat "$CONFIG_FILE" 2>/dev/null || true)" ]; then
     return 0
   fi
@@ -304,7 +300,6 @@ DEBUG=0
 LANG_OVERRIDE=""
 PATTERNS=()
 
-# Pre-scan for --lang so that --help is already localized.
 for arg in "$@"; do
   case "$arg" in
     --lang=*) LANG_OVERRIDE="${arg#--lang=}" ;;
@@ -357,7 +352,6 @@ done
 
 [ "$DEBUG" -eq 1 ] && set -x
 
-# If invoked interactively with no saved language and no --lang, ask once.
 if [ -z "$LANG_OVERRIDE" ] && [ ! -r "$CONFIG_FILE" ]; then
   interactive_language_menu
 fi
@@ -422,13 +416,12 @@ if [ "$LIST_ONLY" -eq 1 ]; then
 fi
 
 # ==============================================================================
-# Interactive selector (Bash built-in `select`)
+# Interactive selector — fixed commands 1/2/3, packages start at 4
 # ==============================================================================
 
 select_packages() {
   local -a chosen=()
-  local -a menu=("${WS_NAMES_SORTED[@]}" "$(t menu_all)" "$(t menu_done)" "$(t menu_quit)")
-  local opt i count dup c
+  local count i choice n idx dup c
 
   count=${#WS_NAMES_SORTED[@]}
 
@@ -436,48 +429,65 @@ select_packages() {
   echo -e "${YELLOW}📦 $(t menu_workspace "$WORKSPACE_ROOT")${NC}" >&2
   echo -e "${CYAN}$(t menu_packages "$count")${NC}" >&2
   for i in "${!WS_NAMES_SORTED[@]}"; do
-    printf '  %s%3d)%s %s\n' "$GREEN" "$((i+1))" "$NC" "${WS_NAMES_SORTED[$i]}" >&2
+    printf '  %s%3d)%s %s\n' "$GREEN" "$((i+4))" "$NC" "${WS_NAMES_SORTED[$i]}" >&2
   done
   echo >&2
-  echo -e "${BLUE}  $((count+1))) $(t menu_all)${NC}" >&2
-  echo -e "${BLUE}  $((count+2))) $(t menu_done)${NC}" >&2
-  echo -e "${BLUE}  $((count+3))) $(t menu_quit)${NC}" >&2
+  echo -e "${BLUE}   1) $(t menu_all)${NC}" >&2
+  echo -e "${BLUE}   2) $(t menu_done)${NC}" >&2
+  echo -e "${BLUE}   3) $(t menu_quit)${NC}" >&2
   echo >&2
   echo -e "${CYAN}$(t menu_hint_pick)${NC}" >&2
   echo -e "${CYAN}$(t menu_hint_all)${NC}" >&2
   echo >&2
 
-  PS3="$(t menu_prompt)"
-  select opt in "${menu[@]}"; do
-    case "$opt" in
-      "$(t menu_quit)")
-        echo -e "${YELLOW}$(t cancelled)${NC}" >&2
-        return 1
+  while :; do
+    printf '%s' "$(t menu_prompt)" >&2
+    if ! IFS= read -r choice; then
+      echo -e "${YELLOW}$(t cancelled)${NC}" >&2
+      return 1
+    fi
+
+    # Trim whitespace
+    choice="${choice#"${choice%%[![:space:]]*}"}"
+    choice="${choice%"${choice##*[![:space:]]}"}"
+    [ -z "$choice" ] && continue
+
+    case "$choice" in
+      1)
+        chosen=("${WS_NAMES_SORTED[@]}")
+        break
         ;;
-      "$(t menu_done)")
+      2)
         if [ "${#chosen[@]}" -eq 0 ]; then
           echo -e "${YELLOW}$(t nothing_selected)${NC}" >&2
           return 1
         fi
         break
         ;;
-      "$(t menu_all)")
-        chosen=("${WS_NAMES_SORTED[@]}")
-        break
-        ;;
-      "")
-        continue
+      3)
+        echo -e "${YELLOW}$(t cancelled)${NC}" >&2
+        return 1
         ;;
       *)
-        dup=0
-        for c in "${chosen[@]}"; do
-          [ "$c" = "$opt" ] && { dup=1; break; }
-        done
-        if [ "$dup" -eq 0 ]; then
-          chosen+=("$opt")
-          echo -e "${GREEN}$(t menu_added "$opt" "${#chosen[@]}")${NC}" >&2
+        if [[ "$choice" =~ ^[0-9]+$ ]] && [ "$choice" -ge 4 ]; then
+          idx=$((choice - 4))
+          if [ "$idx" -ge 0 ] && [ "$idx" -lt "$count" ]; then
+            n="${WS_NAMES_SORTED[$idx]}"
+            dup=0
+            for c in "${chosen[@]}"; do
+              [ "$c" = "$n" ] && { dup=1; break; }
+            done
+            if [ "$dup" -eq 0 ]; then
+              chosen+=("$n")
+              echo -e "${GREEN}$(t menu_added "$n" "${#chosen[@]}")${NC}" >&2
+            else
+              echo -e "${YELLOW}$(t menu_dup "$n")${NC}" >&2
+            fi
+          else
+            echo -e "${RED}$(t menu_invalid)${NC}" >&2
+          fi
         else
-          echo -e "${YELLOW}$(t menu_dup "$opt")${NC}" >&2
+          echo -e "${RED}$(t menu_invalid)${NC}" >&2
         fi
         ;;
     esac
