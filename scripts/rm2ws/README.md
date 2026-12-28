@@ -1,3 +1,5 @@
+[Русская версия](#русская-версия)
+
 # rm2ws — ROS 2 workspace package remover
 
 A small, safe Bash utility for removing ROS 2 packages from a `colcon` workspace (`src/`, `build/`, `install/`, `log/`) without touching unrelated packages. Optionally removes matching system (APT) packages and rebuilds the workspace.
@@ -268,7 +270,7 @@ MIT (or your preferred license).
 ---
 ---
 
-# Русская версия
+## Русская версия
  
 # rm2ws — утилита для удаления пакетов ROS 2 из рабочей области
 
