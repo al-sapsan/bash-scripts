@@ -10,11 +10,10 @@
 #       OPTIONS: ---
 #  REQUIREMENTS: ---
 #          BUGS: ---
-#         NOTES: можно было заморочиться с интерактивным выбором каталога с использованием
-#                fzf, но это бы выглядело не так олдскульно :)
+#         NOTES: 
 #
 #        AUTHOR: Oleg Sokolov
-#  ORGANIZATION: Skillbox, Drone Programming
+#        GITHUB: https://github.com/al-sapsan  
 #       CREATED: 11.05.2024 14:39:04
 #      REVISION:  ---
 #===============================================================================
