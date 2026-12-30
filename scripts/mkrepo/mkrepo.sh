@@ -13,6 +13,10 @@
 #       CREATED: 2025-12-28 21:39:03
 #       VERSION: 2.2
 #       UPDATED: 2026-12-30
+#       LICENSE: MIT License
+#
+#      SPDX-License-Identifier: MIT
+#      Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
