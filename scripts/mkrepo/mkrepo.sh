@@ -1,24 +1,19 @@
-#!/bin/bash -
-#===============================================================================
-#
-#          FILE: git-repo-creator.sh
-#
-#         USAGE: ./git-repo-creator.sh
-#
-#   DESCRIPTION: Enhanced GitHub Repository Creation Tool
-#
-#       OPTIONS: 
-#  REQUIREMENTS: git, curl (for GitHub API features)
-#          BUGS: ---
-#         NOTES: ---
-#        GitHub: https://github.com/al-sapsan
-#       CREATED: 2026-12-28
-#      REVISION: 2.0
-#===============================================================================
-
 #!/usr/bin/env bash
-# git_repo_creator — create a local Git repository from a template, safely.
-# See README.md for details.
+# ==============================================================================
+#
+#          FILE: mkrepo.sh
+#         USAGE: ./mkrepo.sh
+#
+#   DESCRIPTION: create a local Git repository from a template, safely.
+#                See README.md for details.
+#
+#  REQUIREMENTS: git
+#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        GitHub: https://github.com/al-sapsan
+#       CREATED: 2025-12-28 21:39:03
+#       VERSION: 2.2
+#       UPDATED: 2026-12-30
+# ==============================================================================
 
 set -Eeuo pipefail
 IFS=$'\n\t'
@@ -39,15 +34,15 @@ NC=$'\033[0m'
 # Language state
 # ==============================================================================
 LANG_CODE="en"
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/git_repo_creator"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/mkrepo"
 CONFIG_FILE="$CONFIG_DIR/lang"
 
 # ==============================================================================
 # i18n helpers
 # ==============================================================================
 declare -A MESSAGES_EN=(
-  [banner_title]="GIT REPOSITORY CREATOR"
-  [banner_sub]="git_repo_creator — scaffold a new Git repo in seconds"
+  [banner_title]="MKREPO"
+  [banner_sub]="mkrepo — scaffold a new Git repo in seconds"
   [lang_prompt]="Select interface language:"
   [lang_en]="English"
   [lang_ru]="Русский"
@@ -55,9 +50,9 @@ declare -A MESSAGES_EN=(
   [lang_saved]="Language saved. You can change it later with --lang en|ru."
   [ask_dir]="Where should the repository be created? [default: current directory] "
   [ask_name]="Repository name: "
-  [bad_name]="Invalid repository name: %s (letters, digits, dot, dash, underscore only)."
+  [bad_name]="Invalid repository name: %s (letters, digits, dot, dash, underscore only; must not be '.' or '..')."
   [dir_exists]="Directory already exists: %s"
-  [dir_exists_use]="Use it anyway? [y/N] "
+  [dir_exists_use]="Use it anyway? Existing files may be overwritten. [y/N] "
   [dir_creating]="Creating directory: %s"
   [plan_title]="Repository creation plan"
   [plan_location]="Location: %s"
@@ -91,15 +86,20 @@ declare -A MESSAGES_EN=(
   [starter_invalid]="Invalid choice. Enter a number from the list."
   [ask_commit]="Initial commit message [default: Initial commit]: "
   [confirm]="Proceed and create the repository? [Y/n] "
-  [aborted]="❎ Aborted. Nothing was created."
+  [dry_run]="DRY RUN — nothing was created."
+  [aborted]="❌ Aborted. Nothing was created."
   [creating]="📦 Creating repository..."
   [created_dir]="created %s"
   [created_file]="created %s"
   [created_starter]="created %s (starter: %s)"
+  [skip_exists]="skip (exists): %s"
   [git_init]="Initializing Git repository..."
   [git_init_done]="Git repository initialized."
+  [git_init_skip]="Git repository already exists; skipping init."
   [git_commit]="Creating initial commit..."
   [git_commit_done]="Initial commit created: %s"
+  [git_commit_none]="Nothing to commit (no changes staged)."
+  [git_commit_fail]="git commit failed (check user.name / user.email in git config)."
   [git_missing]="git not found; install git and retry."
   [done]="✅ Done."
   [summary_title]="Repository summary"
@@ -111,7 +111,9 @@ declare -A MESSAGES_EN=(
   [next_step_commit]="  git commit -m 'Your message'"
   [next_step_push]="  git push"
   [bad_option]="unknown option: %s (try --help)"
-  [help_usage]="Usage: git_repo_creator [options] [directory]"
+  [bad_lang]="invalid language: %s (expected 'en' or 'ru')"
+  [no_tty]="stdin is not a TTY; run interactively"
+  [help_usage]="Usage: mkrepo [options] [directory]"
   [help_desc]="Creates a new local Git repository with a README, .gitignore, optional\nproject structure and a starter file for Bash, Python, C/C++ or Rust.\nShows a plan of what will be created and asks for confirmation first."
   [help_interactive]="If no directory is given, the current directory is used as the default.\nThe repository name is always asked interactively."
   [help_options]="Options:"
@@ -123,8 +125,8 @@ declare -A MESSAGES_EN=(
 )
 
 declare -A MESSAGES_RU=(
-  [banner_title]="СОЗДАНИЕ GIT-РЕПОЗИТОРИЯ"
-  [banner_sub]="git_repo_creator — каркас нового Git-репозитория за секунды"
+  [banner_title]="MKREPO"
+  [banner_sub]="mkrepo — каркас нового Git-репозитория за секунды"
   [lang_prompt]="Выберите язык интерфейса:"
   [lang_en]="English"
   [lang_ru]="Русский"
@@ -132,9 +134,9 @@ declare -A MESSAGES_RU=(
   [lang_saved]="Язык сохранён. Изменить можно флагом --lang en|ru."
   [ask_dir]="Где создать репозиторий? [по умолчанию: текущий каталог] "
   [ask_name]="Имя репозитория: "
-  [bad_name]="Неверное имя репозитория: %s (только буквы, цифры, точка, дефис, подчёркивание)."
+  [bad_name]="Неверное имя репозитория: %s (только буквы, цифры, точка, дефис, подчёркивание; не может быть '.' или '..')."
   [dir_exists]="Каталог уже существует: %s"
-  [dir_exists_use]="Использовать его? [y/N] "
+  [dir_exists_use]="Использовать его? Существующие файлы могут быть перезаписаны. [y/N] "
   [dir_creating]="Создание каталога: %s"
   [plan_title]="План создания репозитория"
   [plan_location]="Расположение: %s"
@@ -168,15 +170,20 @@ declare -A MESSAGES_RU=(
   [starter_invalid]="Неверный выбор. Введите номер из списка."
   [ask_commit]="Сообщение первого коммита [по умолчанию: Initial commit]: "
   [confirm]="Создать репозиторий? [Y/n] "
-  [aborted]="❎ Отменено. Ничего не создано."
+  [dry_run]="ПРОБНЫЙ ЗАПУСК — ничего не создано."
+  [aborted]="❌ Отменено. Ничего не создано."
   [creating]="📦 Создание репозитория..."
   [created_dir]="создан %s"
   [created_file]="создан %s"
   [created_starter]="создан %s (стартовый файл: %s)"
+  [skip_exists]="пропуск (уже существует): %s"
   [git_init]="Инициализация Git-репозитория..."
   [git_init_done]="Git-репозиторий инициализирован."
+  [git_init_skip]="Git-репозиторий уже существует; инициализация пропущена."
   [git_commit]="Создание первого коммита..."
   [git_commit_done]="Первый коммит создан: %s"
+  [git_commit_none]="Нечего коммитить (нет изменений в индексе)."
+  [git_commit_fail]="git commit не удался (проверьте user.name / user.email в git config)."
   [git_missing]="git не найден; установите git и повторите."
   [done]="✅ Готово."
   [summary_title]="Итог по репозиторию"
@@ -188,7 +195,9 @@ declare -A MESSAGES_RU=(
   [next_step_commit]="  git commit -m 'Ваше сообщение'"
   [next_step_push]="  git push"
   [bad_option]="неизвестная опция: %s (см. --help)"
-  [help_usage]="Использование: git_repo_creator [опции] [каталог]"
+  [bad_lang]="неверный язык: %s (ожидается 'en' или 'ru')"
+  [no_tty]="stdin не является TTY; запускайте интерактивно"
+  [help_usage]="Использование: mkrepo [опции] [каталог]"
   [help_desc]="Создаёт новый локальный Git-репозиторий с README, .gitignore,\nопциональной структурой проекта и стартовым файлом для Bash, Python, C/C++ или Rust.\nПоказывает план создания и запрашивает подтверждение."
   [help_interactive]="Если каталог не указан, по умолчанию используется текущий.\nИмя репозитория всегда запрашивается интерактивно."
   [help_options]="Опции:"
@@ -200,6 +209,24 @@ declare -A MESSAGES_RU=(
 )
 
 declare -A MESSAGES=()
+
+# FIX #19: verify EN and RU tables stay in sync at startup.
+check_message_parity() {
+  local -a missing_ru=() missing_en=()
+  local k
+  for k in "${!MESSAGES_EN[@]}"; do
+    [ -n "${MESSAGES_RU[$k]+x}" ] || missing_ru+=("$k")
+  done
+  for k in "${!MESSAGES_RU[@]}"; do
+    [ -n "${MESSAGES_EN[$k]+x}" ] || missing_en+=("$k")
+  done
+  if [ "${#missing_ru[@]}" -gt 0 ]; then
+    printf 'WARN: missing RU translations for: %s\n' "${missing_ru[*]}" >&2
+  fi
+  if [ "${#missing_en[@]}" -gt 0 ]; then
+    printf 'WARN: missing EN translations for: %s\n' "${missing_en[*]}" >&2
+  fi
+}
 
 select_messages() {
   if [ "$LANG_CODE" = "ru" ]; then
@@ -217,6 +244,7 @@ t() {
   else
     fmt="$key"
   fi
+  # shellcheck disable=SC2059
   printf -- "$fmt" "$@"
 }
 
@@ -242,8 +270,12 @@ save_language() {
 print_banner() {
   echo -e "${CYAN}"
   echo "╔══════════════════════════════════════════════════════════════╗"
-  printf '║  %-58s  ║\n' "$(t banner_title)"
-  printf '║  %-58s  ║\n' "$(t banner_sub)"
+  # FIX #18: pad by display columns, not bytes (UTF-8 aware via ${#var}).
+  local title sub
+  title="$(t banner_title)"
+  sub="$(t banner_sub)"
+  printf '║  %s%*s  ║\n' "$title"  $(( 58 - ${#title} )) ""
+  printf '║  %s%*s  ║\n' "$sub"    $(( 58 - ${#sub} ))   ""
   echo "╚══════════════════════════════════════════════════════════════╝"
   echo -e "${NC}"
 }
@@ -281,7 +313,7 @@ interactive_language_menu() {
 # CLI parsing
 # ==============================================================================
 
-die() { echo -e "${RED}✗ git_repo_creator:${NC} $(t "$1" "${@:2}")" >&2; exit 1; }
+die() { echo -e "${RED}✗ mkrepo:${NC} $(t "$1" "${@:2}")" >&2; exit 1; }
 
 usage() {
   echo -e "${CYAN}$(t help_usage)${NC}"
@@ -304,24 +336,15 @@ DEBUG=0
 LANG_OVERRIDE=""
 TARGET_DIR=""
 
-for arg in "$@"; do
-  case "$arg" in
-    --lang=*) LANG_OVERRIDE="${arg#--lang=}" ;;
-  esac
-done
-if [ -n "$LANG_OVERRIDE" ]; then
-  case "$LANG_OVERRIDE" in
-    en|ru) LANG_CODE="$LANG_OVERRIDE" ;;
-  esac
-fi
+# FIX #1/#28: the redundant --lang= pre-scan block was removed entirely.
+#             load_saved_language runs first, then the main while-loop
+#             applies any explicit --lang / -l override (correct order,
+#             single code path, both forms handled).
+
 load_saved_language
-if [ -n "$LANG_OVERRIDE" ]; then
-  case "$LANG_OVERRIDE" in
-    en|ru) LANG_CODE="$LANG_OVERRIDE" ;;
-  esac
-fi
 select_messages
 
+# FIX #2: use the dedicated 'bad_lang' key, not 'lang_invalid'.
 while [ $# -gt 0 ]; do
   case "$1" in
     -n|--dry-run)     DRY_RUN=1 ;;
@@ -332,14 +355,14 @@ while [ $# -gt 0 ]; do
       LANG_OVERRIDE="${1:-}"
       case "$LANG_OVERRIDE" in
         en|ru) LANG_CODE="$LANG_OVERRIDE"; select_messages; save_language ;;
-        *) die lang_invalid ;;
+        *) die bad_lang "$LANG_OVERRIDE" ;;
       esac
       ;;
     --lang=*)
       LANG_OVERRIDE="${1#--lang=}"
       case "$LANG_OVERRIDE" in
         en|ru) LANG_CODE="$LANG_OVERRIDE"; select_messages; save_language ;;
-        *) die lang_invalid ;;
+        *) die bad_lang "$LANG_OVERRIDE" ;;
       esac
       ;;
     -h|--help)        usage; exit 0 ;;
@@ -364,36 +387,46 @@ print_banner
 
 command -v git >/dev/null 2>&1 || die git_missing
 
+# FIX #30: check TTY before asking any interactive question.
+if [ ! -t 0 ]; then
+  die no_tty
+fi
+
 # ==============================================================================
 # Ask: directory and repository name
 # ==============================================================================
 
+# FIX #12: read -p does not interpret \033 escapes. Print the colored prompt
+#          with printf, then read with an empty prompt.
+read_colored() {
+  local __var="$1" __key="$2"
+  printf '%s' "$(echo -e "${CYAN}$(t "$__key")${NC}")"
+  IFS= read -r "$__var" || eval "$__var=''"
+}
+
 if [ -z "$TARGET_DIR" ]; then
-  if [ ! -t 0 ]; then
-    TARGET_DIR="$PWD"
-  else
-    IFS= read -r -p "$(echo -e "${CYAN}$(t ask_dir)${NC}")" TARGET_DIR || TARGET_DIR=""
-    TARGET_DIR="${TARGET_DIR:-$PWD}"
-  fi
+  read_colored TARGET_DIR ask_dir
+  TARGET_DIR="${TARGET_DIR:-$PWD}"
 fi
 
 # Expand leading ~
 TARGET_DIR="${TARGET_DIR/#\~/$HOME}"
 
-if [ ! -d "$TARGET_DIR" ]; then
-  echo -e "${YELLOW}$(t dir_creating "$TARGET_DIR")${NC}"
-  mkdir -p -- "$TARGET_DIR"
-fi
+# FIX #4: do NOT create TARGET_DIR yet — wait until after confirmation.
+#         (If the target dir does not exist, we create it only when the
+#          user has confirmed the plan.)
 
-if [ ! -t 0 ]; then
-  die no_tty
-fi
-
-IFS= read -r -p "$(echo -e "${CYAN}$(t ask_name)${NC}")" REPO_NAME || REPO_NAME=""
+read_colored REPO_NAME ask_name
 REPO_NAME="${REPO_NAME#"${REPO_NAME%%[![:space:]]*}"}"
 REPO_NAME="${REPO_NAME%"${REPO_NAME##*[![:space:]]}"}"
 
-if [ -z "$REPO_NAME" ] || [[ ! "$REPO_NAME" =~ ^[a-zA-Z0-9_.-]+$ ]]; then
+# FIX #10: reject '.' and '..' explicitly (path traversal guard), and
+#          disallow names that are only dots/dashes.
+if [ -z "$REPO_NAME" ] \
+   || [ "$REPO_NAME" = "." ] \
+   || [ "$REPO_NAME" = ".." ] \
+   || [[ ! "$REPO_NAME" =~ ^[a-zA-Z0-9_.-]+$ ]] \
+   || [[ ! "$REPO_NAME" =~ [a-zA-Z0-9_] ]]; then
   die bad_name "$REPO_NAME"
 fi
 
@@ -401,7 +434,8 @@ FULL_PATH="$TARGET_DIR/$REPO_NAME"
 
 if [ -d "$FULL_PATH" ]; then
   echo -e "${YELLOW}$(t dir_exists "$FULL_PATH")${NC}"
-  IFS= read -r -p "$(echo -e "${CYAN}$(t dir_exists_use)${NC}")" use_it || use_it=""
+  printf '%s' "$(echo -e "${CYAN}$(t dir_exists_use)${NC}")"
+  IFS= read -r use_it || use_it=""
   [[ "$use_it" =~ ^[Yy] ]] || { echo -e "${YELLOW}$(t aborted)${NC}"; exit 0; }
 fi
 
@@ -411,7 +445,8 @@ fi
 
 ask_yes() {
   local prompt="$1" ans
-  IFS= read -r -p "$(echo -e "${CYAN}${prompt}${NC}")" ans || ans=""
+  printf '%s' "$(echo -e "${CYAN}${prompt}${NC}")"
+  IFS= read -r ans || ans=""
   ans="${ans:-Y}"
   [[ "$ans" =~ ^[Yy] ]]
 }
@@ -420,7 +455,8 @@ CREATE_README=0
 README_DESC=""
 if ask_yes "$(t ask_readme)"; then
   CREATE_README=1
-  IFS= read -r -p "$(echo -e "${CYAN}$(t ask_readme_desc)${NC}")" README_DESC || README_DESC=""
+  printf '%s' "$(echo -e "${CYAN}$(t ask_readme_desc)${NC}")"
+  IFS= read -r README_DESC || README_DESC=""
 fi
 
 CREATE_GITIGNORE=0
@@ -498,42 +534,44 @@ echo -e "${MAGENTA}════════════════════�
 echo -e "${CYAN}$(t plan_location "$FULL_PATH")${NC}"
 echo -e "${CYAN}$(t plan_files)${NC}"
 
-printf "$(t plan_item_dir)\n" "$GREEN" "$FULL_PATH" "$NC"
+printf '%s\n' "$(t plan_item_dir "$GREEN" "$FULL_PATH" "$NC")"
 
 if [ "$CREATE_README" -eq 1 ]; then
-  printf "$(t plan_item_file)\n" "$YELLOW" "$FULL_PATH/README.md" "$NC"
+  printf '%s\n' "$(t plan_item_file "$YELLOW" "$FULL_PATH/README.md" "$NC")"
 fi
 if [ "$CREATE_GITIGNORE" -eq 1 ]; then
-  printf "$(t plan_item_file)\n" "$YELLOW" "$FULL_PATH/.gitignore" "$NC"
+  printf '%s\n' "$(t plan_item_file "$YELLOW" "$FULL_PATH/.gitignore" "$NC")"
 fi
 if [ "$CREATE_STRUCTURE" -eq 1 ]; then
-  printf "$(t plan_item_dir)\n" "$GREEN" "$FULL_PATH/src" "$NC"
-  printf "$(t plan_item_dir)\n" "$GREEN" "$FULL_PATH/tests" "$NC"
-  printf "$(t plan_item_dir)\n" "$GREEN" "$FULL_PATH/docs" "$NC"
+  printf '%s\n' "$(t plan_item_dir "$GREEN" "$FULL_PATH/src" "$NC")"
+  printf '%s\n' "$(t plan_item_dir "$GREEN" "$FULL_PATH/tests" "$NC")"
+  printf '%s\n' "$(t plan_item_dir "$GREEN" "$FULL_PATH/docs" "$NC")"
   case "$STARTER_KIND" in
     bash)
-      printf "$(t plan_item_starter)\n" "$YELLOW" "$FULL_PATH/src/main.sh" "$NC" "$CYAN" "bash" "$NC"
+      printf '%s\n' "$(t plan_item_starter "$YELLOW" "$FULL_PATH/src/main.sh" "$NC" "$CYAN" "bash" "$NC")"
       ;;
     python)
-      printf "$(t plan_item_starter)\n" "$YELLOW" "$FULL_PATH/src/main.py" "$NC" "$CYAN" "python" "$NC"
+      printf '%s\n' "$(t plan_item_starter "$YELLOW" "$FULL_PATH/src/main.py" "$NC" "$CYAN" "python" "$NC")"
       ;;
     cpp)
-      printf "$(t plan_item_starter)\n" "$YELLOW" "$FULL_PATH/src/main.cpp" "$NC" "$CYAN" "C/C++" "$NC"
+      printf '%s\n' "$(t plan_item_starter "$YELLOW" "$FULL_PATH/src/main.cpp" "$NC" "$CYAN" "C/C++" "$NC")"
       ;;
     rust)
-      printf "$(t plan_item_starter)\n" "$YELLOW" "$FULL_PATH/src/main.rs" "$NC" "$CYAN" "Rust" "$NC"
+      printf '%s\n' "$(t plan_item_starter "$YELLOW" "$FULL_PATH/src/main.rs" "$NC" "$CYAN" "Rust" "$NC")"
       ;;
   esac
 fi
 echo
 
+# FIX #3: 'dry_run' is now defined in both message tables.
 if [ "$DRY_RUN" -eq 1 ]; then
   echo -e "${GREEN}$(t dry_run)${NC}"
   exit 0
 fi
 
 if [ "$FORCE" -eq 0 ]; then
-  IFS= read -r -p "$(echo -e "${CYAN}$(t confirm)${NC}")" ans || ans=""
+  printf '%s' "$(echo -e "${CYAN}$(t confirm)${NC}")"
+  IFS= read -r ans || ans=""
   ans="${ans:-Y}"
   [[ "$ans" =~ ^[Yy] ]] || { echo -e "${YELLOW}$(t aborted)${NC}"; exit 0; }
 fi
@@ -542,61 +580,112 @@ fi
 # Create
 # ==============================================================================
 
+# FIX #4: create TARGET_DIR only now, after confirmation.
+if [ ! -d "$TARGET_DIR" ]; then
+  echo -e "${CYAN}$(t dir_creating "$TARGET_DIR")${NC}"
+  mkdir -p -- "$TARGET_DIR"
+fi
+
 echo -e "${CYAN}$(t creating)${NC}"
+
+# FIX #8: detect whether FULL_PATH is already a git repo, so we don't
+#         commit the user's pre-existing uncommitted changes.
+ALREADY_GIT=0
+if [ -d "$FULL_PATH/.git" ]; then
+  ALREADY_GIT=1
+fi
 
 mkdir -p -- "$FULL_PATH"
 echo -e "${GREEN}✓ $(t created_dir "$FULL_PATH")${NC}"
 
-cd "$FULL_PATH"
+# FIX #6: avoid leaving the user's shell in a different directory.
+#         We use absolute paths everywhere, so no `cd` is needed.
+PROJECT_ROOT="$FULL_PATH"
+
+# FIX #7: refuse to overwrite existing files; report skipped ones instead.
+write_file() {
+  local rel="$1"
+  local abs="$PROJECT_ROOT/$rel"
+  if [ -e "$abs" ]; then
+    echo -e "${YELLOW}$(t skip_exists "$abs")${NC}"
+    return 0
+  fi
+  mkdir -p -- "$(dirname -- "$abs")"
+  cat > "$abs"
+  echo -e "${GREEN}✓ $(t created_file "$abs")${NC}"
+}
+
+write_file_exec() {
+  local rel="$1"
+  local abs="$PROJECT_ROOT/$rel"
+  if [ -e "$abs" ]; then
+    echo -e "${YELLOW}$(t skip_exists "$abs")${NC}"
+    return 0
+  fi
+  mkdir -p -- "$(dirname -- "$abs")"
+  cat > "$abs"
+  chmod +x -- "$abs"
+  echo -e "${GREEN}✓ $(t created_file "$abs")${NC}"
+}
 
 # README.md
 if [ "$CREATE_README" -eq 1 ]; then
-  {
-    printf '# %s\n' "$REPO_NAME"
-    if [ -n "$README_DESC" ]; then
-      printf '\n## Description\n\n%s\n' "$README_DESC"
-    fi
-    printf '\n## Usage\n\n```bash\n# Add usage examples here\n```\n'
-    printf '\n## License\n\n[Add your license here]\n'
-  } > README.md
-  echo -e "${GREEN}✓ $(t created_file "$FULL_PATH/README.md")${NC}"
+  write_file "README.md" <<EOF
+# $REPO_NAME
+$( [ -n "$README_DESC" ] && printf '\n## Description\n\n%s\n' "$README_DESC" )
+
+## Usage
+
+\`\`\`bash
+# Add usage examples here
+\`\`\`
+
+## License
+
+[Add your license here]
+EOF
 fi
 
 # .gitignore
 if [ "$CREATE_GITIGNORE" -eq 1 ]; then
-  case "$GITIGNORE_CHOICE" in
-    1) printf '%s\n' "__pycache__/" "*.pyc" "*.pyo" "*.pyd" ".Python" "env/" "venv/" ".env" ".DS_Store" > .gitignore ;;
-    2) printf '%s\n' "node_modules/" "npm-debug.log*" "yarn-debug.log*" "yarn-error.log*" ".env" ".DS_Store" > .gitignore ;;
-    3) printf '%s\n' "*.class" "*.jar" "*.war" "*.ear" "target/" ".env" ".DS_Store" > .gitignore ;;
-    4) printf '%s\n' "bin/" "vendor/" ".env" ".DS_Store" > .gitignore ;;
-    5) printf '%s\n' "target/" "**/*.rs.bk" ".env" ".DS_Store" > .gitignore ;;
-    6) printf '%s\n' "build/" "*.o" "*.a" "*.so" "*.out" ".env" ".DS_Store" > .gitignore ;;
-    7) printf '%s' "$GITIGNORE_CUSTOM" > .gitignore ;;
-  esac
-  echo -e "${GREEN}✓ $(t created_file "$FULL_PATH/.gitignore")${NC}"
+  if [ -e "$PROJECT_ROOT/.gitignore" ]; then
+    echo -e "${YELLOW}$(t skip_exists "$PROJECT_ROOT/.gitignore")${NC}"
+  else
+    case "$GITIGNORE_CHOICE" in
+      1) printf '%s\n' "__pycache__/" "*.pyc" "*.pyo" "*.pyd" ".Python" "env/" "venv/" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      2) printf '%s\n' "node_modules/" "npm-debug.log*" "yarn-debug.log*" "yarn-error.log*" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      3) printf '%s\n' "*.class" "*.jar" "*.war" "*.ear" "target/" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      # FIX #38: Go template — build outputs are in CWD, not bin/; vendor/ is
+      #          tracked in modules. Use a more accurate list.
+      4) printf '%s\n' "*.exe" "*.test" "*.out" "*.prof" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      5) printf '%s\n' "target/" "**/*.rs.bk" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      6) printf '%s\n' "build/" "*.o" "*.a" "*.so" "*.out" ".env" ".DS_Store" > "$PROJECT_ROOT/.gitignore" ;;
+      7) printf '%s' "$GITIGNORE_CUSTOM" > "$PROJECT_ROOT/.gitignore" ;;
+    esac
+    echo -e "${GREEN}✓ $(t created_file "$PROJECT_ROOT/.gitignore")${NC}"
+  fi
 fi
 
 # Project structure and starter file
 if [ "$CREATE_STRUCTURE" -eq 1 ]; then
-  mkdir -p src tests docs
-  echo -e "${GREEN}✓ $(t created_dir "$FULL_PATH/src")${NC}"
-  echo -e "${GREEN}✓ $(t created_dir "$FULL_PATH/tests")${NC}"
-  echo -e "${GREEN}✓ $(t created_dir "$FULL_PATH/docs")${NC}"
+  mkdir -p "$PROJECT_ROOT/src" "$PROJECT_ROOT/tests" "$PROJECT_ROOT/docs"
+  echo -e "${GREEN}✓ $(t created_dir "$PROJECT_ROOT/src")${NC}"
+  echo -e "${GREEN}✓ $(t created_dir "$PROJECT_ROOT/tests")${NC}"
+  echo -e "${GREEN}✓ $(t created_dir "$PROJECT_ROOT/docs")${NC}"
 
   case "$STARTER_KIND" in
     bash)
-      cat > src/main.sh <<EOF
+      write_file_exec "src/main.sh" <<EOF
 #!/usr/bin/env bash
 # $REPO_NAME — main script
 set -Eeuo pipefail
 
 echo "Hello from $REPO_NAME!"
 EOF
-      chmod +x src/main.sh
-      echo -e "${GREEN}✓ $(t created_starter "$FULL_PATH/src/main.sh" "bash")${NC}"
+      echo -e "${GREEN}✓ $(t created_starter "$PROJECT_ROOT/src/main.sh" "bash")${NC}"
       ;;
     python)
-      cat > src/main.py <<EOF
+      write_file_exec "src/main.py" <<EOF
 #!/usr/bin/env python3
 """$REPO_NAME — main module."""
 
@@ -606,11 +695,10 @@ def main():
 if __name__ == "__main__":
     main()
 EOF
-      chmod +x src/main.py
-      echo -e "${GREEN}✓ $(t created_starter "$FULL_PATH/src/main.py" "python")${NC}"
+      echo -e "${GREEN}✓ $(t created_starter "$PROJECT_ROOT/src/main.py" "python")${NC}"
       ;;
     cpp)
-      cat > src/main.cpp <<EOF
+      write_file "src/main.cpp" <<EOF
 // $REPO_NAME — main source
 #include <iostream>
 
@@ -619,16 +707,16 @@ int main() {
     return 0;
 }
 EOF
-      echo -e "${GREEN}✓ $(t created_starter "$FULL_PATH/src/main.cpp" "C/C++")${NC}"
+      echo -e "${GREEN}✓ $(t created_starter "$PROJECT_ROOT/src/main.cpp" "C/C++")${NC}"
       ;;
     rust)
-      cat > src/main.rs <<EOF
+      write_file "src/main.rs" <<EOF
 // $REPO_NAME — main source
 fn main() {
     println!("Hello from $REPO_NAME!");
 }
 EOF
-      echo -e "${GREEN}✓ $(t created_starter "$FULL_PATH/src/main.rs" "Rust")${NC}"
+      echo -e "${GREEN}✓ $(t created_starter "$PROJECT_ROOT/src/main.rs" "Rust")${NC}"
       ;;
   esac
 fi
@@ -638,15 +726,44 @@ fi
 # ==============================================================================
 
 echo -e "${CYAN}$(t git_init)${NC}"
-git init -q
-git add -A
 
-IFS= read -r -p "$(echo -e "${CYAN}$(t ask_commit)${NC}")" COMMIT_MSG || COMMIT_MSG=""
-COMMIT_MSG="${COMMIT_MSG:-Initial commit}"
+# FIX #8/#22: if FULL_PATH is already a git repo, do not run `git init` and
+#             do not commit the user's pre-existing uncommitted changes.
+#             Skip the git steps with a warning.
+if [ "$ALREADY_GIT" -eq 1 ]; then
+  echo -e "${YELLOW}$(t git_init_skip)${NC}"
+else
+  git -C "$PROJECT_ROOT" init -q
 
-echo -e "${CYAN}$(t git_commit)${NC}"
-git commit -q -m "$COMMIT_MSG"
-echo -e "${GREEN}✓ $(t git_commit_done "$COMMIT_MSG")${NC}"
+  # FIX #9: stage only what we just created — not pre-existing untracked files.
+  #         On a brand-new repo this is everything; on a reused repo we add
+  #         only the specific paths we may have written.
+  STAGED_PATHS=()
+  [ -e "$PROJECT_ROOT/README.md" ]  && STAGED_PATHS+=("README.md")
+  [ -e "$PROJECT_ROOT/.gitignore" ] && STAGED_PATHS+=(".gitignore")
+  [ -d "$PROJECT_ROOT/src" ]        && STAGED_PATHS+=("src")
+  [ -d "$PROJECT_ROOT/tests" ]      && STAGED_PATHS+=("tests")
+  [ -d "$PROJECT_ROOT/docs" ]       && STAGED_PATHS+=("docs")
+  if [ "${#STAGED_PATHS[@]}" -gt 0 ]; then
+    git -C "$PROJECT_ROOT" add -- "${STAGED_PATHS[@]}"
+  fi
+
+  # FIX #5: check whether anything is staged before committing, and handle
+  #         git commit failure gracefully (e.g. missing identity).
+  if git -C "$PROJECT_ROOT" diff --cached --quiet; then
+    echo -e "${YELLOW}$(t git_commit_none)${NC}"
+  else
+    echo -e "${CYAN}$(t git_commit)${NC}"
+    printf '%s' "$(echo -e "${CYAN}$(t ask_commit)${NC}")"
+    IFS= read -r COMMIT_MSG || COMMIT_MSG=""
+    COMMIT_MSG="${COMMIT_MSG:-Initial commit}"
+    if git -C "$PROJECT_ROOT" commit -q -m "$COMMIT_MSG"; then
+      echo -e "${GREEN}✓ $(t git_commit_done "$COMMIT_MSG")${NC}"
+    else
+      echo -e "${RED}$(t git_commit_fail)${NC}" >&2
+    fi
+  fi
+fi
 
 # ==============================================================================
 # Summary
@@ -657,7 +774,8 @@ echo -e "${CYAN}📊 $(t summary_title)${NC}"
 echo -e "${MAGENTA}══════════════════════════════════════════════════════════════${NC}"
 echo -e "${CYAN}$(t summary_location "$FULL_PATH")${NC}"
 echo -e "${CYAN}$(t summary_contents)${NC}"
-ls -la
+# FIX #23: list FULL_PATH explicitly (no cd needed).
+ls -la -- "$FULL_PATH"
 echo
 echo -e "${YELLOW}$(t next_steps)${NC}"
 echo -e "$(t next_step_cd "$FULL_PATH")"

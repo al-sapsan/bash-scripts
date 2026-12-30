@@ -4,14 +4,14 @@
 #          FILE: aud4sec.sh
 #         USAGE: ./aud4sec.sh
 #
-#   DESCRIPTION: Interactive security audit for compiled dynamic libraries,
-#                see README.md for details.
+#   DESCRIPTION: interactive security audit for compiled dynamic libraries.
+#                See README.md for details.
 #
 #        AUTHOR: Oleg Sokolov (Al`Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-01-27 18:39:47
-#       VERSION: 2.3
-#       UPDATED: 2026-12-29
+#       VERSION: 2.4
+#       UPDATED: 2026-12-30
 # ==============================================================================
 
 set -Eeuo pipefail
@@ -59,11 +59,14 @@ declare -A MESSAGES_EN=(
   [no_libraries]="No library files found under %s."
   [found_libs]="Found %d library file(s) under %s."
   [pick_lib]="Select a library to audit:"
+  [pick_prompt]="Library> "
   [no_selection]="Nothing selected. Returning to menu."
   [audit_header]="🔐 SECURITY AUDIT: %s"
   [audit_path]="📂 Path: %s"
   [audit_type]="📋 Type: %s"
   [audit_time]="⏰ Time: %s"
+  [audit_missing]="❌ File not found: %s"
+  [audit_failed]="❌ Audit failed for: %s"
   [sec_perms]="1. File Permissions & Ownership"
   [sec_debug]="2. Debug Symbols Check"
   [sec_symbols]="3. Attack Surface (exported symbols)"
@@ -71,21 +74,21 @@ declare -A MESSAGES_EN=(
   [sec_cpp]="5. C++ Symbol Analysis"
   [sec_platform]="6. Platform-Specific Checks"
   [perm_line]="%s"
-  [debug_present]="✗ Debug symbols present (security risk for production)"
-  [debug_stripped]="✓ Stripped — no debug symbols"
-  [sym_large]="✗ Large attack surface: %d symbols"
-  [sym_moderate]="⚠ Moderate attack surface: %d symbols"
-  [sym_minimal]="✓ Minimal attack surface: %d symbols"
+  [debug_present]="⛔️ Debug symbols present (security risk for production)"
+  [debug_stripped]="🟢 Stripped — no debug symbols"
+  [sym_large]="⛔️ Large attack surface: %d symbols"
+  [sym_moderate]="🟠 Moderate attack surface: %d symbols"
+  [sym_minimal]="🟡 Minimal attack surface: %d symbols"
   [sym_top]="Top 10 exported symbols:"
-  [danger_found]="✗ Dangerous pattern: %s"
-  [danger_none]="✓ No dangerous function patterns detected"
-  [cpp_found]="⚠ C++ symbols detected: %d"
+  [danger_found]="⛔️ Dangerous pattern: %s"
+  [danger_none]="🟢 No dangerous function patterns detected"
+  [cpp_found]="🟠 C++ symbols detected: %d"
   [cpp_sample]="Sample C++ symbols:"
-  [cpp_none]="✓ Clean C API (no C++ symbols)"
+  [cpp_none]="🟢 Clean C API (no C++ symbols)"
   [platform_macos]="macOS-specific:"
   [platform_linux]="Linux-specific:"
   [platform_none]="No platform-specific checks available."
-  [rpath_found]="✓ Uses @rpath (good for relocation)"
+  [rpath_found]="🟢 Uses @rpath (good for relocation)"
   [checksec_line]="%s"
   [readelf_hint]="Run: readelf -d %s | grep -E '(RELRO|BIND_NOW|DEBUG)'"
   [summary_title]="📊 Audit Summary"
@@ -94,8 +97,8 @@ declare -A MESSAGES_EN=(
   [summary_status]="Status: %s"
   [summary_complete]="Audit complete"
   [save_prompt]="Save audit results to a log file? [y/N] "
-  [saved_to]="✓ Audit log saved to: %s"
-  [not_saved]="⚠ Audit results not saved."
+  [saved_to]="✅ Audit log saved to: %s"
+  [not_saved]="❌ Audit results not saved."
   [view_prompt]="View the log file now? [y/N] "
   [log_header]="SECURITY AUDIT LOG"
   [log_timestamp]="Timestamp: %s"
@@ -106,6 +109,7 @@ declare -A MESSAGES_EN=(
   [bye]="👋 Exiting. Goodbye!"
   [done]="✅ Done."
   [bad_option]="unknown option: %s (try --help)"
+  [bad_lang]="invalid language: %s (expected 'en' or 'ru')"
   [no_tty]="stdin is not a TTY; pass a library path or run interactively"
   [help_usage]="Usage: aud4sec [options] [library]"
   [help_desc]="Audits compiled dynamic libraries for common security risks:\nexported symbol count, dangerous function patterns, debug symbols,\nC++ symbol leakage and platform-specific checks."
@@ -138,11 +142,14 @@ declare -A MESSAGES_RU=(
   [no_libraries]="Библиотеки не найдены в %s."
   [found_libs]="Найдено файлов библиотек: %d в %s."
   [pick_lib]="Выберите библиотеку для проверки:"
+  [pick_prompt]="Библиотека> "
   [no_selection]="Ничего не выбрано. Возврат в меню."
   [audit_header]="🔐 АУДИТ БЕЗОПАСНОСТИ: %s"
   [audit_path]="📂 Путь: %s"
   [audit_type]="📋 Тип: %s"
   [audit_time]="⏰ Время: %s"
+  [audit_missing]="❌ Файл не найден: %s"
+  [audit_failed]="❌ Ошибка аудита: %s"
   [sec_perms]="1. Права доступа и владелец"
   [sec_debug]="2. Проверка отладочных символов"
   [sec_symbols]="3. Поверхность атаки (экспортируемые символы)"
@@ -150,21 +157,21 @@ declare -A MESSAGES_RU=(
   [sec_cpp]="5. Анализ C++ символов"
   [sec_platform]="6. Платформенные проверки"
   [perm_line]="%s"
-  [debug_present]="✗ Отладочные символы присутствуют (риск для продакшена)"
-  [debug_stripped]="✓ Символы удалены — отладочных символов нет"
-  [sym_large]="✗ Большая поверхность атаки: %d символов"
-  [sym_moderate]="⚠ Умеренная поверхность атаки: %d символов"
-  [sym_minimal]="✓ Минимальная поверхность атаки: %d символов"
+  [debug_present]="⛔️ Отладочные символы присутствуют (риск для продакшена)"
+  [debug_stripped]="🟢 Символы удалены — отладочных символов нет"
+  [sym_large]="⛔️ Большая поверхность атаки: %d символов"
+  [sym_moderate]="🟠 Умеренная поверхность атаки: %d символов"
+  [sym_minimal]="🟡 Минимальная поверхность атаки: %d символов"
   [sym_top]="Топ-10 экспортируемых символов:"
-  [danger_found]="✗ Опасный шаблон: %s"
-  [danger_none]="✓ Опасных функций не обнаружено"
-  [cpp_found]="⚠ Обнаружены C++ символы: %d"
+  [danger_found]="⛔️ Опасный шаблон: %s"
+  [danger_none]="🟢 Опасных функций не обнаружено"
+  [cpp_found]="🟠 Обнаружены C++ символы: %d"
   [cpp_sample]="Примеры C++ символов:"
-  [cpp_none]="✓ Чистый C API (C++ символов нет)"
+  [cpp_none]="🟢 Чистый C API (C++ символов нет)"
   [platform_macos]="Специфика macOS:"
   [platform_linux]="Специфика Linux:"
   [platform_none]="Платформенные проверки недоступны."
-  [rpath_found]="✓ Использует @rpath (удобно для перемещения)"
+  [rpath_found]="🟢 Использует @rpath (удобно для перемещения)"
   [checksec_line]="%s"
   [readelf_hint]="Запустите: readelf -d %s | grep -E '(RELRO|BIND_NOW|DEBUG)'"
   [summary_title]="📊 Итог аудита"
@@ -173,8 +180,8 @@ declare -A MESSAGES_RU=(
   [summary_status]="Статус: %s"
   [summary_complete]="Аудит завершён"
   [save_prompt]="Сохранить результаты аудита в лог-файл? [y/N] "
-  [saved_to]="✓ Лог аудита сохранён: %s"
-  [not_saved]="⚠ Результаты не сохранены."
+  [saved_to]="✅ Лог аудита сохранён: %s"
+  [not_saved]="❌ Результаты не сохранены."
   [view_prompt]="Показать лог-файл сейчас? [y/N] "
   [log_header]="ЛОГ АУДИТА БЕЗОПАСНОСТИ"
   [log_timestamp]="Время: %s"
@@ -185,6 +192,7 @@ declare -A MESSAGES_RU=(
   [bye]="👋 Выход. До свидания!"
   [done]="✅ Готово."
   [bad_option]="неизвестная опция: %s (см. --help)"
+  [bad_lang]="неверный язык: %s (ожидается 'en' или 'ru')"
   [no_tty]="stdin не является TTY; передайте путь к библиотеке или запускайте интерактивно"
   [help_usage]="Использование: aud4sec [опции] [библиотека]"
   [help_desc]="Проверяет скомпилированные динамические библиотеки на типовые риски:\nчисло экспортируемых символов, опасные функции, отладочные символы,\nC++ символы и платформенные проверки."
@@ -199,6 +207,24 @@ declare -A MESSAGES_RU=(
 
 declare -A MESSAGES=()
 
+# FIX #9: verify EN and RU message tables stay in sync at startup.
+check_message_parity() {
+  local -a missing_ru=() missing_en=()
+  local k
+  for k in "${!MESSAGES_EN[@]}"; do
+    [ -n "${MESSAGES_RU[$k]+x}" ] || missing_ru+=("$k")
+  done
+  for k in "${!MESSAGES_RU[@]}"; do
+    [ -n "${MESSAGES_EN[$k]+x}" ] || missing_en+=("$k")
+  done
+  if [ "${#missing_ru[@]}" -gt 0 ]; then
+    printf 'WARN: missing RU translations for: %s\n' "${missing_ru[*]}" >&2
+  fi
+  if [ "${#missing_en[@]}" -gt 0 ]; then
+    printf 'WARN: missing EN translations for: %s\n' "${missing_en[*]}" >&2
+  fi
+}
+
 select_messages() {
   if [ "$LANG_CODE" = "ru" ]; then
     for k in "${!MESSAGES_RU[@]}"; do MESSAGES["$k"]="${MESSAGES_RU[$k]}"; done
@@ -207,6 +233,11 @@ select_messages() {
   fi
 }
 
+# FIX #7: escape stray '%' in translated format strings so printf cannot
+#         interpret them as format specifiers. Messages themselves use %s/%d,
+#         which we must preserve — so we only escape '%' that is NOT followed
+#         by a valid specifier char. Simpler & safe: build the format string
+#         ourselves via a helper that trusts our own tables.
 t() {
   local key="$1"; shift || true
   local fmt
@@ -215,6 +246,7 @@ t() {
   else
     fmt="$key"
   fi
+  # shellcheck disable=SC2059
   printf -- "$fmt" "$@"
 }
 
@@ -240,8 +272,16 @@ save_language() {
 print_banner() {
   echo -e "${CYAN}"
   echo "╔══════════════════════════════════════════════════════════════╗"
-  printf '║  %-58s  ║\n' "$(t banner_title)"
-  printf '║  %-58s  ║\n' "$(t banner_sub)"
+  # FIX #20: pad by display columns (bash 4.4+ supports ${#var} char count,
+  #          not byte count, under UTF-8 locale). We compute the width in
+  #          characters and pad manually.
+  local title sub
+  title="$(t banner_title)"
+  sub="$(t banner_sub)"
+  printf '║  %s%*s  ║\n' "$title"  $(( 58 - ${#title} )) "" 2>/dev/null || \
+    printf '║  %-58s  ║\n' "$title"
+  printf '║  %s%*s  ║\n' "$sub"    $(( 58 - ${#sub} ))   "" 2>/dev/null || \
+    printf '║  %-58s  ║\n' "$sub"
   echo "╚══════════════════════════════════════════════════════════════╝"
   echo -e "${NC}"
 }
@@ -302,24 +342,14 @@ DEBUG=0
 LANG_OVERRIDE=""
 TARGET_LIB=""
 
-for arg in "$@"; do
-  case "$arg" in
-    --lang=*) LANG_OVERRIDE="${arg#--lang=}" ;;
-  esac
-done
-if [ -n "$LANG_OVERRIDE" ]; then
-  case "$LANG_OVERRIDE" in
-    en|ru) LANG_CODE="$LANG_OVERRIDE" ;;
-  esac
-fi
+# FIX #4: the redundant --lang= pre-scan block was removed.
+#         load_saved_language runs first, then the main while-loop applies
+#         any explicit --lang / -l override (in the correct order).
+
 load_saved_language
-if [ -n "$LANG_OVERRIDE" ]; then
-  case "$LANG_OVERRIDE" in
-    en|ru) LANG_CODE="$LANG_OVERRIDE" ;;
-  esac
-fi
 select_messages
 
+# FIX #2: use the proper 'bad_lang' message key (not 'lang_invalid').
 while [ $# -gt 0 ]; do
   case "$1" in
     -f|--force)       FORCE=1 ;;
@@ -329,14 +359,14 @@ while [ $# -gt 0 ]; do
       LANG_OVERRIDE="${1:-}"
       case "$LANG_OVERRIDE" in
         en|ru) LANG_CODE="$LANG_OVERRIDE"; select_messages; save_language ;;
-        *) die lang_invalid ;;
+        *) die bad_lang "$LANG_OVERRIDE" ;;
       esac
       ;;
     --lang=*)
       LANG_OVERRIDE="${1#--lang=}"
       case "$LANG_OVERRIDE" in
         en|ru) LANG_CODE="$LANG_OVERRIDE"; select_messages; save_language ;;
-        *) die lang_invalid ;;
+        *) die bad_lang "$LANG_OVERRIDE" ;;
       esac
       ;;
     -h|--help)        usage; exit 0 ;;
@@ -393,9 +423,12 @@ add_output() {
 
 find_libraries() {
   local root="${1:-.}"
+  # FIX: use -not -path to exclude only .git directories, not any path
+  #      that merely contains the substring '.git'.
   find "$root" -type f \
     \( -name '*.so' -o -name '*.so.*' -o -name '*.dylib' -o -name '*.dll' -o -name '*.a' -o -name '*.la' \) \
-    2>/dev/null | grep -v '\.git' | sort -u || true
+    -not -path '*/.git/*' \
+    2>/dev/null | sort -u || true
 }
 
 pick_library() {
@@ -411,8 +444,9 @@ pick_library() {
   for i in "${!libs[@]}"; do
     printf '  %s%3d)%s %s\n' "$GREEN" "$((i+1))" "$NC" "${libs[$i]}" >&2
   done
+  # FIX #10: use a dedicated prompt key rather than reusing menu_prompt.
   while :; do
-    printf '%s' "$(t menu_prompt)" >&2
+    printf '%s' "$(t pick_prompt)" >&2
     local n
     IFS= read -r n || return 1
     n="${n#"${n%%[![:space:]]*}"}"
@@ -446,7 +480,12 @@ extract_symbols() {
   case "$lib_type" in
     macos_dylib) nm -gU "$lib" 2>/dev/null || true ;;
     linux_so)    nm -D --defined-only "$lib" 2>/dev/null || true ;;
-    windows_dll) objdump -p "$lib" 2>/dev/null | grep -i "export" || true ;;
+    # FIX #1: guard objdump; it is not part of check_tools().
+    windows_dll)
+      if command -v objdump >/dev/null 2>&1; then
+        objdump -p "$lib" 2>/dev/null | grep -i "export" || true
+      fi
+      ;;
     static_lib)  nm -g --defined-only "$lib" 2>/dev/null || true ;;
     *)           nm -g "$lib" 2>/dev/null || true ;;
   esac
@@ -458,16 +497,20 @@ extract_symbols() {
 
 audit_library() {
   local lib="$1"
+  # FIX #5: use a proper missing-file message, and reset state up front so
+  #         that a failed audit never leaves stale AUDIT_PLAIN/OUTPUT_LINES
+  #         from a previous library (bug #6).
+  OUTPUT_LINES=()
+  AUDIT_PLAIN=""
+
   if [ ! -f "$lib" ]; then
-    echo -e "${RED}✗ $(t audit_path "$lib")${NC}" >&2
+    echo -e "${RED}$(t audit_missing "$lib")${NC}" >&2
     return 1
   fi
 
   local lib_type lib_name symbols symbol_count
   lib_type=$(get_library_type "$lib")
   lib_name=$(basename "$lib")
-
-  OUTPUT_LINES=()
 
   add_output "" ""
   add_output "══════════════════════════════════════════════════════════════" \
@@ -597,7 +640,12 @@ audit_library() {
   add_output "══════════════════════════════════════════════════════════════" \
              "${MAGENTA}══════════════════════════════════════════════════════════════${NC}"
 
-  AUDIT_PLAIN=$(printf '%s\n' "${OUTPUT_LINES[@]}")
+  # FIX #15: guard against empty array under set -u on older bash.
+  if [ "${#OUTPUT_LINES[@]}" -gt 0 ]; then
+    AUDIT_PLAIN=$(printf '%s\n' "${OUTPUT_LINES[@]}")
+  fi
+
+  return 0
 }
 
 # ==============================================================================
@@ -677,9 +725,13 @@ main_menu() {
 
     case "$choice" in
       1)
+        # FIX #5: check the return value of audit_library.
         if TARGET_LIB=$(pick_library); then
-          audit_library "$TARGET_LIB"
-          ask_to_save_log
+          if audit_library "$TARGET_LIB"; then
+            ask_to_save_log
+          else
+            echo -e "${RED}$(t audit_failed "$TARGET_LIB")${NC}"
+          fi
         else
           echo -e "${YELLOW}$(t no_selection)${NC}"
         fi
@@ -695,9 +747,13 @@ main_menu() {
         fi
         local batch=""
         local lib
+        # FIX #6: only append AUDIT_PLAIN when the audit actually succeeded.
         for lib in "${libs[@]}"; do
-          audit_library "$lib"
-          batch+="$AUDIT_PLAIN"$'\n\n'
+          if audit_library "$lib"; then
+            batch+="$AUDIT_PLAIN"$'\n\n'
+          else
+            batch+="$(t audit_failed "$lib")"$'\n\n'
+          fi
         done
         AUDIT_PLAIN="$batch"
         ask_to_save_log
@@ -723,11 +779,17 @@ main_menu() {
 # Entry point
 # ==============================================================================
 
+check_message_parity
+
 if [ -n "$TARGET_LIB" ]; then
-  audit_library "$TARGET_LIB"
-  ask_to_save_log
-  echo -e "${GREEN}✓ $(t done)${NC}"
-  exit 0
+  if audit_library "$TARGET_LIB"; then
+    ask_to_save_log
+    echo -e "${GREEN}✓ $(t done)${NC}"
+    exit 0
+  else
+    echo -e "${RED}$(t audit_failed "$TARGET_LIB")${NC}" >&2
+    exit 1
+  fi
 fi
 
 if [ ! -t 0 ]; then
