@@ -11,7 +11,7 @@
 #        AUTHOR: Oleg Sokolov (Al`Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-12-26 15:22:20
-#       VERSION: 1.5
+#       VERSION: 1.8
 #       UPDATED: 2026-12-30
 # ==============================================================================
 
@@ -57,18 +57,19 @@ declare -A MESSAGES_EN=(
   [cancelled]="❌ Cancelled."
   [nothing_selected]="Nothing selected."
   [menu_workspace]="Workspace: %s"
+  [menu_commands]="Commands:"
   [menu_packages]="Packages (%d):"
-  [menu_hint_pick]="Pick a package by number, then choose DONE when finished."
-  [menu_hint_all]="Type the number next to ALL to select every package, or QUIT to cancel."
-  [menu_all]="--- ALL ---"
-  [menu_done]="--- DONE ---"
-  [menu_quit]="--- QUIT ---"
+  [menu_hint_pick]="Enter a package number to toggle it, then DONE when finished."
+  [menu_hint_all]="Enter 2 for ALL, 3 for DONE, 1 for QUIT."
+  [menu_all]="ALL"
+  [menu_done]="DONE"
+  [menu_quit]="QUIT"
   [menu_prompt]="Select> "
   [menu_added]="  + %s (total: %d)"
   [menu_dup]="  (already selected: %s)"
   [plan_workspace]="Workspace: %s"
   [plan_selected]="Packages selected:"
-  [plan_dirs]="Workspace directories to delete:"
+  [plan_dirs]="Paths to delete:"
   [plan_apt]="System (APT) packages to remove:"
   [dry_run]="--dry-run: no changes made."
   [confirm]="Proceed and delete? [Y/n] "
@@ -105,10 +106,10 @@ declare -A MESSAGES_EN=(
   [help_opt_debug]="    --debug         Enable 'set -x' for troubleshooting"
   [help_opt_h]="-h, --help          Show this help and exit 0"
   [help_keys_title]="Interactive selector keys:"
-  [help_keys_1]="  Type the number shown next to a package to toggle it; repeat for more."
-  [help_keys_2]="  Type the number next to ALL to select every package."
-  [help_keys_3]="  Type the number next to DONE to confirm the current selection."
-  [help_keys_4]="  Type the number next to QUIT to cancel and exit."
+  [help_keys_1]="  1 — QUIT (cancel and exit)"
+  [help_keys_2]="  2 — ALL (select every package)"
+  [help_keys_3]="  3 — DONE (confirm the current selection)"
+  [help_keys_4]="  4, 5, … — toggle the package with that number"
   [lang_ru_name]="Russian"
   [lang_en_name]="English"
   [list_header]="Packages in %s:"
@@ -130,18 +131,19 @@ declare -A MESSAGES_RU=(
   [cancelled]="❌ Отменено."
   [nothing_selected]="Ничего не выбрано."
   [menu_workspace]="Рабочее пространство: %s"
+  [menu_commands]="Команды:"
   [menu_packages]="Пакеты (%d):"
-  [menu_hint_pick]="Выберите пакет по номеру, затем DONE для завершения."
-  [menu_hint_all]="Введите номер рядом с ALL, чтобы выбрать все, или QUIT для отмены."
-  [menu_all]="--- ALL ---"
-  [menu_done]="--- DONE ---"
-  [menu_quit]="--- QUIT ---"
+  [menu_hint_pick]="Введите номер пакета, чтобы выбрать его, затем DONE для завершения."
+  [menu_hint_all]="Введите 2 — ALL, 3 — DONE, 1 — QUIT."
+  [menu_all]="ALL"
+  [menu_done]="DONE"
+  [menu_quit]="QUIT"
   [menu_prompt]="Выбор> "
   [menu_added]="  + %s (всего: %d)"
   [menu_dup]="  (уже выбран: %s)"
   [plan_workspace]="Рабочее пространство: %s"
   [plan_selected]="Выбранные пакеты:"
-  [plan_dirs]="Каталоги для удаления:"
+  [plan_dirs]="Пути для удаления:"
   [plan_apt]="Системные (APT) пакеты для удаления:"
   [dry_run]="--dry-run: изменения не вносились."
   [confirm]="Удалить? [Y/n] "
@@ -178,10 +180,10 @@ declare -A MESSAGES_RU=(
   [help_opt_debug]="    --debug         Включить 'set -x' для отладки"
   [help_opt_h]="-h, --help          Показать справку и выйти с кодом 0"
   [help_keys_title]="Клавиши интерактивного выбора:"
-  [help_keys_1]="  Введите номер рядом с пакетом, чтобы выбрать его; повторяйте для нескольких."
-  [help_keys_2]="  Введите номер рядом с ALL, чтобы выбрать все пакеты."
-  [help_keys_3]="  Введите номер рядом с DONE, чтобы подтвердить выбор."
-  [help_keys_4]="  Введите номер рядом с QUIT, чтобы отменить и выйти."
+  [help_keys_1]="  1 — QUIT (отмена и выход)"
+  [help_keys_2]="  2 — ALL (выбрать все пакеты)"
+  [help_keys_3]="  3 — DONE (подтвердить выбор)"
+  [help_keys_4]="  4, 5, … — выбрать пакет с этим номером"
   [lang_ru_name]="Русский"
   [lang_en_name]="English"
   [list_header]="Пакеты в %s:"
@@ -189,7 +191,6 @@ declare -A MESSAGES_RU=(
 
 declare -A MESSAGES=()
 
-# Verify EN and RU tables stay in sync at startup.
 check_message_parity() {
   local -a missing_ru=() missing_en=()
   local k
@@ -244,7 +245,6 @@ save_language() {
 print_banner() {
   echo -e "${CYAN}"
   echo "╔══════════════════════════════════════════════════════════════╗"
-  # Pad by display columns, not bytes (UTF-8 aware via ${#var}).
   local title sub
   title="$(t banner_title)"
   sub="$(t banner_sub)"
@@ -372,23 +372,17 @@ fi
 # Helpers
 # ==============================================================================
 
-# read -p does not interpret \033 escapes.
 read_colored() {
   local __var="$1" __key="$2"
   printf '%s' "$(echo -e "${CYAN}$(t "$__key")${NC}")"
   IFS= read -r "$__var" || eval "$__var=''"
 }
 
-# Parse the <name> element from a package.xml. Returns the name on stdout,
-# or an empty string if it cannot be parsed. Uses a tiny awk state machine
-# rather than a full XML parser to keep dependencies minimal.
 parse_pkg_name() {
   local xml="$1"
-  # <name>...</name> on one line, with optional whitespace.
   awk '
     BEGIN { RS="<name>"; found=0 }
     NR>1 && !found {
-      # RS consumed "<name>"; now read up to "</name>"
       split($0, a, "</name>")
       name = a[1]
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", name)
@@ -397,12 +391,9 @@ parse_pkg_name() {
   ' "$xml" 2>/dev/null || true
 }
 
-# Validate a parsed package name against REP-144: [a-z][a-z0-9_]*
-# This prevents a malicious package.xml with <name>../../etc</name> from
-# escaping the workspace on 'rm -rf'.
 is_valid_pkg_name() {
   local n="$1"
-  [[ "$n" =~ ^[a-z][a-z0-9_]*$ ]]
+  [[ "$n" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]
 }
 
 # ==============================================================================
@@ -436,15 +427,12 @@ WORKSPACE_ROOT=$(resolve_workspace)
 # Package discovery
 # ==============================================================================
 
-# The package name comes from package.xml's <name>, not the directory
-# basename. WS_PATH_BY_NAME is keyed by that name.
 declare -A WS_PATH_BY_NAME=()
 declare -a WS_NAMES_SORTED=()
 
 while IFS= read -r pkg_xml; do
   [ -n "$pkg_xml" ] || continue
   pkg_dir=$(dirname "$pkg_xml")
-  # Skip a package.xml sitting directly in src/ (would make pkg_dir == src).
   if [ "$pkg_dir" = "$WORKSPACE_ROOT/src" ]; then
     continue
   fi
@@ -452,7 +440,6 @@ while IFS= read -r pkg_xml; do
   if [ -z "$pkg_name" ] || ! is_valid_pkg_name "$pkg_name"; then
     echo -e "${YELLOW}$(t pkg_name_parse_fail "$pkg_xml")${NC}" >&2
     pkg_name=$(basename "$pkg_dir")
-    # If even the directory basename is invalid, skip the package entirely.
     if ! is_valid_pkg_name "$pkg_name"; then
       continue
     fi
@@ -462,7 +449,6 @@ while IFS= read -r pkg_xml; do
     continue
   fi
   WS_PATH_BY_NAME["$pkg_name"]="$pkg_dir"
-  # Note when the directory basename differs from the package name.
   if [ "$(basename "$pkg_dir")" != "$pkg_name" ]; then
     echo -e "${YELLOW}$(t pkg_name_mismatch "$pkg_name" "$pkg_dir")${NC}" >&2
   fi
@@ -487,33 +473,63 @@ if [ "$LIST_ONLY" -eq 1 ]; then
 fi
 
 # ==============================================================================
-# Interactive selector (Bash built-in `select`)
+# Interactive selector
 # ==============================================================================
+#
+# Menu layout:
+#
+#   Commands:
+#     1️⃣  QUIT
+#     2️⃣  ALL
+#     3️⃣  DONE
+#   Packages (N):
+#     4)  pkg_a
+#     5)  pkg_b
+#     ...
+#
+# The `select` builtin indexes by number in the same order, so the printed
+# numbers and what the user types match exactly. (The old version printed
+# packages first and commands last, which meant users had to count past the
+# packages to find ALL/DONE/QUIT.)
 
 select_packages() {
   local -a chosen=()
-  local -a menu=("${WS_NAMES_SORTED[@]}" "$(t menu_all)" "$(t menu_done)" "$(t menu_quit)")
+  local -a pkg_entries=()
+  local -a menu=()
   local opt i count dup c
   local confirmed=0
 
   count=${#WS_NAMES_SORTED[@]}
 
+  # Build the `select` array in the same order the menu is printed:
+  #   1 = QUIT, 2 = ALL, 3 = DONE, 4..N+3 = packages
+  menu=("$(t menu_quit)" "$(t menu_all)" "$(t menu_done)")
+  for i in "${!WS_NAMES_SORTED[@]}"; do
+    menu+=("${WS_NAMES_SORTED[$i]}")
+  done
+
+  # --- Print the menu -------------------------------------------------------
   echo -e "${CYAN}══════════════════════════════════════════════════════════════${NC}" >&2
   echo -e "${YELLOW}📦 $(t menu_workspace "$WORKSPACE_ROOT")${NC}" >&2
+  echo >&2
+
+  echo -e "${CYAN}$(t menu_commands)${NC}" >&2
+  echo -e "  ${GREEN}⓵ ${NC}  $(t menu_quit)" >&2
+  echo -e "  ${GREEN}⓶ ${NC}  $(t menu_all)" >&2
+  echo -e "  ${GREEN}⓷ ${NC}  $(t menu_done)" >&2
+  echo >&2
+
   echo -e "${CYAN}$(t menu_packages "$count")${NC}" >&2
   for i in "${!WS_NAMES_SORTED[@]}"; do
-    printf '  %s%3d)%s %s\n' "$GREEN" "$((i+1))" "$NC" "${WS_NAMES_SORTED[$i]}" >&2
+    printf '  %s%3d)%s %s\n' "$GREEN" "$((i + 4))" "$NC" "${WS_NAMES_SORTED[$i]}" >&2
   done
   echo >&2
-  echo -e "${BLUE}  $((count+1))) $(t menu_all)${NC}" >&2
-  echo -e "${BLUE}  $((count+2))) $(t menu_done)${NC}" >&2
-  echo -e "${BLUE}  $((count+3))) $(t menu_quit)${NC}" >&2
-  echo >&2
+
   echo -e "${CYAN}$(t menu_hint_pick)${NC}" >&2
   echo -e "${CYAN}$(t menu_hint_all)${NC}" >&2
   echo >&2
 
-  # PS3 is global; use it for the prompt text.
+  # --- Read the choice ------------------------------------------------------
   PS3="$(t menu_prompt)"
   select opt in "${menu[@]}"; do
     case "$opt" in
@@ -521,16 +537,16 @@ select_packages() {
         echo -e "${YELLOW}$(t cancelled)${NC}" >&2
         return 1
         ;;
+      "$(t menu_all)")
+        chosen=("${WS_NAMES_SORTED[@]}")
+        confirmed=1
+        break
+        ;;
       "$(t menu_done)")
         if [ "${#chosen[@]}" -eq 0 ]; then
           echo -e "${YELLOW}$(t nothing_selected)${NC}" >&2
           return 1
         fi
-        confirmed=1
-        break
-        ;;
-      "$(t menu_all)")
-        chosen=("${WS_NAMES_SORTED[@]}")
         confirmed=1
         break
         ;;
@@ -555,7 +571,6 @@ select_packages() {
     esac
   done
 
-  # EOF without explicit DONE/ALL: treat as cancel.
   if [ "$confirmed" -eq 0 ]; then
     echo -e "${YELLOW}$(t cancelled)${NC}" >&2
     return 1
@@ -588,15 +603,12 @@ if [ "$INTERACTIVE" -eq 1 ] || [ "${#PATTERNS[@]}" -eq 0 ]; then
   fi
   for n in "${selected[@]}"; do
     [ -n "$n" ] || continue
-    # Only accept names we know about.
     if [ -n "${WS_PATH_BY_NAME[$n]:-}" ]; then
       MATCHED["$n"]=1
     fi
   done
 else
-  # Validate each pattern as a regex before using it.
   for pat in "${PATTERNS[@]}"; do
-    # Distinguish "no match" (exit 1) from "invalid regex" (exit 2).
     rc=0
     [[ "" =~ ^(${pat})$ ]] || rc=$?
     if [ "$rc" -eq 2 ]; then
@@ -616,7 +628,6 @@ if [ "${#MATCHED[@]}" -eq 0 ]; then
   exit 0
 fi
 
-# Warn when every package in the workspace is selected.
 if [ "${#MATCHED[@]}" -eq "${#WS_NAMES_SORTED[@]}" ]; then
   echo -e "${YELLOW}$(t warn_all_selected "${#MATCHED[@]}")${NC}" >&2
 fi
@@ -680,7 +691,25 @@ done
 
 echo -e "${CYAN}$(t plan_dirs)${NC}"
 for pkg in "${MATCHED_SORTED[@]}"; do
-  printf '  %s- %s%s\n' "$YELLOW" "${WS_PATH_BY_NAME[$pkg]}" "$NC"
+  # src/ directory
+  src_dir="${WS_PATH_BY_NAME[$pkg]}"
+  if [ -d "$src_dir" ]; then
+    printf '  %s- %s%s\n' "$YELLOW" "$src_dir" "$NC"
+  fi
+  # build/ artifact
+  if [ -d "$WORKSPACE_ROOT/build/$pkg" ]; then
+    printf '  %s- %s%s\n' "$YELLOW" "$WORKSPACE_ROOT/build/$pkg" "$NC"
+  fi
+  # install/ artifact
+  if [ -d "$WORKSPACE_ROOT/install/$pkg" ]; then
+    printf '  %s- %s%s\n' "$YELLOW" "$WORKSPACE_ROOT/install/$pkg" "$NC"
+  fi
+  # log/ directories (one per timestamped build/test run)
+  while IFS= read -r log_dir; do
+    if [ -n "$log_dir" ] && [ -d "$log_dir" ]; then
+      printf '  %s- %s%s\n' "$YELLOW" "$log_dir" "$NC"
+    fi
+  done < <(find "$WORKSPACE_ROOT/log" -type d -name "$pkg" -print 2>/dev/null | sort -u)
 done
 
 if [ "${#APT_TO_REMOVE[@]}" -gt 0 ]; then
@@ -709,20 +738,16 @@ fi
 
 for pkg in "${MATCHED_SORTED[@]}"; do
   pkg_dir="${WS_PATH_BY_NAME[$pkg]}"
-  # Defensive check that pkg_dir is strictly below $WORKSPACE_ROOT/src.
   if [ -d "$pkg_dir" ] && [ "$pkg_dir" != "$WORKSPACE_ROOT/src" ]; then
     rm -rf -- "$pkg_dir"
     echo -e "${GREEN}✓ $(t removed "$pkg_dir")${NC}"
   fi
-  # build/install artifact directories are named after the package name
-  # from package.xml, which is now $pkg.
   for artifact in "$WORKSPACE_ROOT/build/$pkg" "$WORKSPACE_ROOT/install/$pkg"; do
     if [ -d "$artifact" ]; then
       rm -rf -- "$artifact"
       echo -e "${GREEN}✓ $(t removed_indent "$artifact")${NC}"
     fi
   done
-  # log directories are named after the package name too.
   while IFS= read -r log_dir; do
     if [ -n "$log_dir" ] && [ -d "$log_dir" ]; then
       rm -rf -- "$log_dir"
