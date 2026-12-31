@@ -40,8 +40,8 @@ The interface is bilingual (**English / Русский**) and the choice is pers
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/conv4num.git
-cd conv4num
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/conv4num
 
 # 2. Make it executable
 chmod +x conv4num.sh
@@ -279,29 +279,9 @@ echo $((16#DEADBEEF))                      # 3735928559
 `conv4num` is best used **interactively** when you want both alternate representations, validation, and a readable colorized result in one step.
 
 ---
-
-## Version & author
-
-- **Version:** 2.4 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `conv4num.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
-
----
 ---
 
 ## Русская версия
-
-Вот полная русская версия README — структура, кодовые блоки и примеры вывода сохранены, переведены только описательные тексты.
-
----
 
 # conv4num
 
@@ -342,8 +322,8 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 
 ```bash
 # 1. Клонируйте (или скопируйте скрипт рядом со своим проектом)
-git clone https://github.com/al-sapsan/conv4num.git
-cd conv4num
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/conv4num
 
 # 2. Сделайте исполняемым
 chmod +x conv4num.sh
@@ -583,19 +563,9 @@ echo $((16#DEADBEEF))                      # 3735928559
 
 ---
 
-## Версия и автор
-
-- **Версия:** 2.4 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) 
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `conv4num.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
-
----
-d
