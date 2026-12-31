@@ -34,7 +34,7 @@ It is **not** a replacement for `checksec`, `hardening-check`, `readelf`, `objdu
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/aud4sec.git
+git clone https://github.com/al-sapsan/bash-scripts/scripts/aud4sec.git
 cd aud4sec
 
 # 2. Make it executable
