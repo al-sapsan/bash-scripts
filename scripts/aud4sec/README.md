@@ -34,8 +34,8 @@ It is **not** a replacement for `checksec`, `hardening-check`, `readelf`, `objdu
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/bash-scripts/scripts/aud4sec.git
-cd aud4sec
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/aud4sec
 
 # 2. Make it executable
 chmod +x aud4sec.sh
@@ -316,8 +316,8 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 
 ```bash
 # 1. Клонируйте (или скопируйте скрипт рядом со своим проектом)
-git clone https://github.com/al-sapsan/bash-scripts/scripts/aud4sec.git
-cd aud4sec
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/aud4sec
 
 # 2. Сделайте исполняемым
 chmod +x aud4sec.sh
