@@ -268,14 +268,6 @@ Symbol-count thresholds used for the attack-surface verdict:
 | No libraries found | `find_libraries` only searches the **current directory**. `cd` into the tree you want to audit first. |
 
 ---
-**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
-```
-
----
 ---
 
 ## Русская версия
