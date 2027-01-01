@@ -8,15 +8,15 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: find, sort, awk (POSIX)
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2025-12-12 18:33:27
-#       VERSION: 2.3
+#       VERSION: 2.3.1
 #       UPDATED: 2026-12-30
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
@@ -54,7 +54,7 @@ declare -A MESSAGES_EN=(
   [lang_invalid]="Invalid choice. Please enter 1 or 2."
   [lang_saved]="Language saved. You can change it later with --lang en|ru."
   [ask_dir]="Directory to clean: "
-  [days_menu_title]="How old must files be to be deleted?"
+  [days_menu_title]="Delete files older than ..."
   [days_menu_1]="1 day"
   [days_menu_2]="2 days"
   [days_menu_3]="3 days"
@@ -113,7 +113,7 @@ declare -A MESSAGES_RU=(
   [lang_invalid]="Неверный выбор. Введите 1 или 2."
   [lang_saved]="Язык сохранён. Изменить можно флагом --lang en|ru."
   [ask_dir]="Каталог для очистки: "
-  [days_menu_title]="Файлы какого возраста нужно удалить?"
+  [days_menu_title]="Удалить файлы старше чем ..."
   [days_menu_1]="1 день"
   [days_menu_2]="2 дня"
   [days_menu_3]="3 дня"
