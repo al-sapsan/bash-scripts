@@ -442,7 +442,29 @@ lua/
 
 Every `config/*.lua` module is wrapped in `pcall(require, …)` — a missing plugin or a missing `clangd` binary does **not** crash Neovim startup. Plugins are installed automatically on first `nvim` launch by **lazy.nvim**.
 
-The plugin specs include: `plenary.nvim`, `kanagawa.nvim`, `nvim-tree.lua`, `lualine.nvim`, `nvim-treesitter`, `nvim-lspconfig`, `nvim-cmp` (with `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `LuaSnip`), `nvim-autopairs`, `conform.nvim`, `aerial.nvim`, `cmake-tools.nvim`, `snacks.nvim`, `todo-comments.nvim`, `telescope.nvim`.
+That makes 18 entries in total: 14 standalone plugins and 4 dependencies of `nvim-cmp`:
+
+|Plugin|Purpose|
+|---|---|
+|`nvim-lua/plenary.nvim`|utility library used as a dependency by many plugins (helpers, async)|
+|`rebelot/kanagawa.nvim`|color scheme|
+|`nvim-tree/nvim-tree.lua`|file tree|
+|`nvim-lualine/lualine.nvim`|status line|
+|`nvim-treesitter/nvim-treesitter`|treesitter-based parser and syntax highlighting|
+|`neovim/nvim-lspconfig`|LSP server configuration (clangd)|
+|`hrsh7th/nvim-cmp`|completion engine|
+|`hrsh7th/cmp-nvim-lsp`|LSP-based completion source|
+|`hrsh7th/cmp-buffer`|completion source from open buffers|
+|`hrsh7th/cmp-path`|filesystem path completion source|
+|`L3MON4D3/LuaSnip`|snippets and snippet engine|
+|`windwp/nvim-autopairs`|auto-pairs for brackets and quotes|
+|`stevearc/conform.nvim`|code formatting on save|
+|`stevearc/aerial.nvim`|file symbol panel (code outline)|
+|`Civitasv/cmake-tools.nvim`|CMake integration (generation, build, run)|
+|`folke/snacks.nvim`|collection of small UI utilities (dashboard, indicators, etc.)|
+|`folke/todo-comments.nvim`|highlighting and search for TODO/FIXME and similar markers|
+|`nvim-telescope/telescope.nvim`|fuzzy search for files, buffers, symbols|
+
 
 ### 3.15 Troubleshooting
 
@@ -926,34 +948,56 @@ mktermx --force
 init.lua
 lua/
 ├── core/
-│   ├── options.lua       # general options
-│   └── keymaps.lua       # leader = space, keymaps
+│   ├── options.lua       # общие настройки
+│   └── keymaps.lua       # leader = пробел, привязки клавиш
 ├── plugins/
-│   └── init.lua          # lazy.nvim bootstrap + plugin specs
+│   └── init.lua          # загрузка lazy.nvim + описания плагинов
 └── config/
-    ├── lsp.lua           # clangd LSP (guarded)
-    ├── cmp.lua           # nvim-cmp (guarded)
-    ├── autopairs.lua     # nvim-autopairs (guarded)
-    ├── formatting.lua    # conform.nvim (guarded)
-    ├── cmake.lua         # cmake-tools (guarded)
-    └── treesitter.lua    # treesitter (guarded)
+    ├── lsp.lua           # LSP clangd (с проверкой)
+    ├── cmp.lua           # nvim-cmp (с проверкой)
+    ├── autopairs.lua     # nvim-autopairs (с проверкой)
+    ├── formatting.lua    # conform.nvim (с проверкой)
+    ├── cmake.lua         # cmake-tools (с проверкой)
+    └── treesitter.lua    # treesitter (с проверкой)
 ```
 
 Каждый модуль `config/*.lua` обёрнут в `pcall(require, …)` — отсутствующий плагин или отсутствующий бинарник `clangd` **не** роняют запуск Neovim. Плагины ставятся автоматически при первом запуске `nvim` силами **lazy.nvim**.
 
-В спецификациях плагинов: `plenary.nvim`, `kanagawa.nvim`, `nvim-tree.lua`, `lualine.nvim`, `nvim-treesitter`, `nvim-lspconfig`, `nvim-cmp` (с `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `LuaSnip`), `nvim-autopairs`, `conform.nvim`, `aerial.nvim`, `cmake-tools.nvim`, `snacks.nvim`, `todo-comments.nvim`, `telescope.nvim`.
+В сумме получается 18 позиций: 14 самостоятельных плагинов и 4 зависимости `nvim-cmp`:
+
+|Плагин|Назначение|
+|---|---|
+|`nvim-lua/plenary.nvim`|библиотека-зависимость для многих плагинов (утилиты, асинхронность)|
+|`rebelot/kanagawa.nvim`|цветовая схема|
+|`nvim-tree/nvim-tree.lua`|дерево файлов|
+|`nvim-lualine/lualine.nvim`|статусная строка|
+|`nvim-treesitter/nvim-treesitter`|парсер и подсветка синтаксиса на базе treesitter|
+|`neovim/nvim-lspconfig`|конфигурация LSP-серверов (clangd)|
+|`hrsh7th/nvim-cmp`|автодополнение (движок)|
+|`hrsh7th/cmp-nvim-lsp`|источник дополнений из LSP|
+|`hrsh7th/cmp-buffer`|источник дополнений из открытых буферов|
+|`hrsh7th/cmp-path`|источник дополнения путей файловой системы|
+|`L3MON4D3/LuaSnip`|сниппеты и движок сниппетов|
+|`windwp/nvim-autopairs`|автопары скобок и кавычек|
+|`stevearc/conform.nvim`|форматирование кода по сохранению|
+|`stevearc/aerial.nvim`|панель символов файла (структура кода)|
+|`Civitasv/cmake-tools.nvim`|интеграция с CMake (генерация, сборка, запуск)|
+|`folke/snacks.nvim`|набор мелких UI-утилит (dashboard, индикаторы и т. п.)|
+|`folke/todo-comments.nvim`|подсветка и поиск TODO/FIXME и подобных меток|
+|`nvim-telescope/telescope.nvim`|нечёткий поиск файлов, буферов, символов|
+
 
 ### 3.15 Устранение неполадок
 
 |Симптом|Решение|
 |---|---|
-|`This script is intended for Termux on Android. Continue anyway?`|Вы не в Termux. Ответ `n` — выход, `y` — установка только конфиг-файлов.|
-|`❎ Step failed (continuing): Installing core packages...`|Упал `pkg install` — обычно проблема сети или зеркала. Перезапустите `mktermx --force`; установленные пакеты пропускаются.|
-|`❎ Step failed (continuing): Installing Yazi via TUR...`|Репозиторий TUR может быть недоступен, либо `yazi` переименовали. Перезапустите или позже поставьте `pkg install yazi` вручную.|
-|`❎ Step failed (continuing): Changing default shell to Zsh...`|Упал `chsh`. Проверьте через `echo $SHELL`; если всё ещё `bash`, выполните `chsh -s $(command -v zsh)` вручную.|
-|`stdin is not a TTY; run interactively`|Вы передали что-то в `mktermx` через пайп или запустили без терминала. Для запроса подтверждения нужен TTY.|
-|`invalid language: xx (expected 'en' or 'ru')`|Используйте `--lang en` или `--lang ru` (или `-l`).|
-|`unexpected argument: foo (this script takes no positional arguments)`|`mktermx` принимает только флаги. Аргументов «целевой каталог / имя проекта» нет.|
+|`Скрипт рассчитан на Termux (Android). Продолжить? [y/N]`|Вы не в Termux. Ответ `n` — выход, `y` — установка только конфиг-файлов.|
+|`❎ Шаг не удался (продолжаем): Установка основных пакетов...`|Упал `pkg install` — обычно проблема сети или зеркала. Перезапустите `mktermx --force`; установленные пакеты пропускаются.|
+|`❎ Шаг не удался (продолжаем): Установка Yazi через TUR...`|Репозиторий TUR может быть недоступен, либо `yazi` переименовали. Перезапустите или позже поставьте `pkg install yazi` вручную.|
+|`❎ Шаг не удался (продолжаем): Смена оболочки по умолчанию на Zsh...`|Упал `chsh`. Проверьте через `echo $SHELL`; если всё ещё `bash`, выполните `chsh -s $(command -v zsh)` вручную.|
+|`stdin не является TTY; запускайте интерактивно`|Вы передали что-то в `mktermx` через пайп или запустили без терминала. Для запроса подтверждения нужен TTY.|
+|`неверный язык: ... (ожидается 'en' или 'ru')`|Используйте `--lang en` или `--lang ru` (или `-l`).|
+|`не ожидаемый аргумент: ... (скрипт не принимает позиционных аргументов)`|`mktermx` принимает только флаги. Аргументов «целевой каталог / имя проекта» нет.|
 |Zsh стартует, но приглашение простое|Запустите `p10k configure` или проверьте, что существует `~/.oh-my-zsh/custom/themes/powerlevel10k`.|
 |Vim стартует, но плагинов нет|Запустите `:PlugInstall` внутри Vim.|
 |Neovim показывает ошибки "not found" при запуске|Какой-то конфиг-модуль плагина не загрузился — он защищён, поэтому не прерывает работу. Проверьте `:checkhealth` внутри Neovim и снова откройте его, чтобы lazy.nvim закончил установку.|
@@ -982,7 +1026,7 @@ pkg update -y && pkg install -y git curl && \
   ~/mktermx/mktermx.sh --force
 ```
 
-### 3.17 Связь с другими инструментами этой организации
+### 3.17 Связь с другими скриптами репозитория
 
 `mktermx` — один из четырёх небольших Bash-утилит:
 
