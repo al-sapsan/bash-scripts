@@ -139,7 +139,7 @@ This script is intended for Termux on Android. Continue anyway? [y/N]
 
 Answering `y` proceeds. On those systems, `pkg` is not available, so the package‑installation steps will fail — the script reports them and continues to write the config files anyway. This is useful if you want the **Zsh / Vim / Neovim configs** without Termux, but the package list is Termux‑specific (names like `termux-api`, `tur-repo`, `eza` behave differently on desktop).
 
-### Optional (installed by the script, not required up front)
+### Optional dependencies (installed by the script, not required up front)
 
 The script installs these through `pkg` / `pip` / `npm` — you do **not** need to preinstall them:
 
@@ -595,6 +595,7 @@ chsh -s bash
 
 > Версия Termux в Google Play заброшена с 2020 года. Termux из Play Store застрял на старой сборке: Google не даёт разработчикам публиковать обновления с новыми бинарниками в обход их политик, поэтому команда сняла пакет с публикации и переехала на F-Droid и GitHub.
 
+
 Если стартуете с совсем свежего Termux:
 
 ```bash
@@ -607,12 +608,12 @@ pkg install -y git curl
 Скрипт **запустится и на десктопном Linux / macOS / WSL**, но сначала спросит:
 
 ```
-This script is intended for Termux on Android. Continue anyway? [y/N]
+Скрипт рассчитан на Termux (Android). Продолжить? [y/N]
 ```
 
-Ответ `y` продолжит выполнение. На этих системах `pkg` недоступен, поэтому шаги установки пакетов завершатся ошибкой — скрипт сообщит о них и всё равно продолжит писать конфиг-файлы. Это полезно, если нужны только **конфиги Zsh / Vim / Neovim** без Termux; но список пакетов термин привязан к Termux (имена вроде `termux-api`, `tur-repo`, `eza` на десктопе ведут себя иначе).
+Ответ `y` продолжит выполнение. На этих системах `pkg` недоступен, поэтому шаги установки пакетов завершатся ошибкой — скрипт сообщит о них и всё равно продолжит писать конфиг-файлы. Это полезно, если нужны только **конфиги Zsh / Vim / Neovim** без Termux; но список пакетов привязан к Termux (имена вроде `termux-api`, `tur-repo`, `eza` на десктопе ведут себя иначе).
 
-### Опциональные (ставятся скриптом, заранее не требуются)
+### Опциональные зависимости (ставятся скриптом, заранее не требуются)
 
 Скрипт устанавливает их через `pkg` / `pip` / `npm` — **не** нужно ставить их заранее:
 
@@ -640,9 +641,9 @@ mktermx
 
 ```
 ══════════════════════════════════════════════════════════════
-📋 Installation plan
+📋 План установки
 ══════════════════════════════════════════════════════════════
-Core packages to install:
+Основные пакеты к установке:
   - zsh
   - git
   - wget
@@ -651,14 +652,14 @@ Core packages to install:
 Zsh: Oh My Zsh, Powerlevel10k, plugins → ~/.zshrc
 Vim: vim-plug, ~/.vimrc with plugins
 Neovim: ~/.config/nvim with lazy.nvim
-Default shell → zsh
+Оболочка по умолчанию → zsh
 
-Proceed with installation? [Y/n]
+Начать установку? [Y/n]
 ```
 
-Ответьте `y` для продолжения или что угодно другое для отмены без изменений.
+Ответьте `y` для продолжения или иную клавишу для отмены без изменений.
 
-### 3.2 Сухой запуск (dry run)
+### 3.2 Пробный запуск (dry run)
 
 Предпросмотр плана без изменения системы:
 
@@ -667,7 +668,7 @@ mktermx --dry-run
 mktermx -n
 ```
 
-План выводится, затем скрипт завершается сообщением `--dry-run: no changes were made.`
+План выводится, затем скрипт завершается сообщением `--dry-run: изменения не вносились.`
 
 ### 3.3 Режим force
 
@@ -678,7 +679,7 @@ mktermx --force
 mktermx -f
 ```
 
-`--force` также автоматически отвечает на защиту от не-Termux-хостов, поэтому на десктопном Linux скрипт продолжит без вопросов. Полезно в скриптах; применяйте осторожно.
+`--force` также автоматически отвечает на защиту от не-Termux-хостов, поэтому на десктопном Linux скрипт продолжит без вопросов. Полезно в скриптах, но применяйте осторожно.
 
 ### 3.4 Опции командной строки
 
@@ -692,7 +693,7 @@ Usage: mktermx [options]
   -h, --help          Показать справку и выйти со статусом 0
 ```
 
-`mktermx` **не принимает позиционных аргументов** — всё остальное завершается ошибкой `unexpected argument: … (this script takes no positional arguments)`.
+`mktermx` **не принимает позиционных аргументов** — всё остальное завершается ошибкой `не ожидаемый аргумент: %s (скрипт не принимает позиционных аргументов)`.
 
 ### 3.5 Управление языком
 
