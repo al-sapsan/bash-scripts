@@ -8,7 +8,7 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: git
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2025-12-28 21:39:03
 #       VERSION: 2.2
@@ -16,7 +16,7 @@
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
