@@ -1,6 +1,6 @@
 
 
-[Русская версия](#mkprj)
+[Русская версия](#скрипт-mkprj)
 
 # mkprj
 
@@ -412,7 +412,7 @@ Because the type and name prompts are interactive, `mkprj` is not well suited fo
 ---
 ---
 
-## mkprj
+# Скрипт mkprj
 
 Интерактивный генератор проектов для **Bash**, **C**, **C++**, **Python** и **Rust** — с демонстрационным запуском изменений (dry-run), безопасным созданием файлов и автоматической инициализацией Git.
 
