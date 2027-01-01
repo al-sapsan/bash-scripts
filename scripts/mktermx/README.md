@@ -469,21 +469,6 @@ pkg update -y && pkg install -y git curl && \
 `mktermx` is the odd one out: it **installs packages** and **writes configs**, whereas the others only **create files** in a target directory. Use `mktermx` once per device to bootstrap the environment; use the others whenever you start a new project or repository.
 
 ---
-
-## Version & author
-
-- **Version:** 2.2 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `mktermx.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
----
 ---
 
 ## Русская версия
@@ -960,27 +945,9 @@ pkg update -y && pkg install -y git curl && \
 
 ---
 
-## Версия и автор
-
-- **Версия:** 2.2 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `mktermx.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
-
----
-
-Привычные два замечания:
-
-1. **Весь вывод программы** (`Installation plan`, `Setup complete`, `This script is intended for Termux…`, сообщения `Backed up existing config to: …` и `❎ Step failed (continuing): …`) оставил в оригинале — это дословные строки скрипта. Если скрипт умеет показывать их по-русски, блоки примеров можно заменить русскими копиями, но тогда они обязаны совпадать с реальным поведением байт в байт.
-2. **Блоки кода в §3.15** — комментарии `# general options`, `# leader = space, keymaps`, `# clangd LSP (guarded)` внутри дерева каталогов — это литералы содержимого `init.lua`-инфраструктуры, оставил как есть. Если хотите, в русской версии их можно перевести (например, `# общие опции`, `# лидер = пробел, кеймапы`) — они описательные, не код, но тогда README будет чуть расходиться с фактиком, если деревья у вас где-то в скрипте literal-копии.
-
-Кстати, в §3.18 заметил опечатку в исходнике — ссылка на `mkprj` у вас идёт как `https://github.com/al-sapsan/al-sapsan/mkprj` (двойной префикс). В русской версии я поправил на правильный `github.com/al-sapsan/mkprj`.
-
-Пятый README в серии — правила отработаны, присылайте следующий, если есть. Предложение про сборку всех переводов в `README.ru.md` с перекрёстными ссылками остаётся в силе.
