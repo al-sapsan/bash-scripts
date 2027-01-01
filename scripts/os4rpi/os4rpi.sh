@@ -8,7 +8,7 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: Ubuntu 24.04 on Raspberry Pi 5, sudo, network
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-10-11 14:23:45
 #       VERSION: 2.3
@@ -16,7 +16,7 @@
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2026 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
