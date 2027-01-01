@@ -264,20 +264,7 @@ mktermx --debug
 
 This turns on `set -x` for the entire run.
 
-### 3.8 Non‑Termux hosts
-
-If you run `mktermx` on desktop Linux, macOS, or WSL:
-
-```
-This script is intended for Termux on Android. Continue anyway? [y/N]
-```
-
-- Answer `n` (or Enter) → aborts cleanly.
-- Answer `y` → proceeds. The `pkg` steps will fail (no `pkg` on desktop), but the config files for Zsh, Vim, and Neovim are still written. Useful if you just want those configs.
-
-With `--force`, the guard is skipped entirely (proceeds without asking).
-
-### 3.9 After the run — the next steps
+### 3.8 After the run — the next steps
 
 At the end you see:
 
@@ -300,7 +287,9 @@ Those four things are what actually finishes the setup:
 
 `p10k configure` is the one you can skip if you like the defaults written into `~/.zshrc` — the prompt already renders with sensible `LEFT_PROMPT_ELEMENTS` and `RIGHT_PROMPT_ELEMENTS`.
 
-### 3.10 Example: fresh Termux install
+> Various errors or messages may appear at this point, but they fall outside the script’s normal operation and are meant to be handled by the user’s expertise.
+
+### 3.9 Example: fresh Termux install
 
 ```bash
 # On a fresh Termux
@@ -314,7 +303,7 @@ chmod +x mktermx.sh
 
 Answer the language prompt, review the plan, answer `y`. Wait for the steps to complete. Restart Termux. Run `:PlugInstall` in Vim. Open `nvim`. Run `p10k configure`.
 
-### 3.11 Example: re‑run after a partial failure
+### 3.10 Example: re‑run after a partial failure
 
 If a network step failed and you want to re‑run:
 
@@ -329,7 +318,7 @@ mktermx --force
 
 You end up with a fresh set of `.bak.*` files alongside the new configs; the old ones are never lost.
 
-### 3.12 Cross‑platform notes
+### 3.11 Cross‑platform notes
 
 | Platform | Notes |
 |----------|-------|
@@ -340,7 +329,7 @@ You end up with a fresh set of `.bak.*` files alongside the new configs; the old
 
 The **Zsh / Vim / Neovim config files** are portable — they work on any Unix‑like system. Only the **package installation** step is Termux‑specific.
 
-### 3.13 The generated Zsh configuration
+### 3.12 The generated Zsh configuration
 
 The `~/.zshrc` written by the script includes:
 
@@ -359,7 +348,7 @@ The `~/.zshrc` written by the script includes:
 
 Every external tool is guarded with `command -v` or `[[ -d ]]`, so a missing binary does **not** spam errors on every shell startup.
 
-### 3.14 The generated Vim configuration
+### 3.13 The generated Vim configuration
 
 `~/.vimrc` uses **vim‑plug** and installs 12 plugins:
 
@@ -394,7 +383,7 @@ Leader is **space**. Common keymaps:
 
 Run `:PlugInstall` in Vim **after** setup completes to download all plugins.
 
-### 3.15 The generated Neovim configuration
+### 3.14 The generated Neovim configuration
 
 `~/.config/nvim/` contains:
 
@@ -419,7 +408,7 @@ Every `config/*.lua` module is wrapped in `pcall(require, …)` — a missing pl
 
 The plugin specs include: `plenary.nvim`, `kanagawa.nvim`, `nvim-tree.lua`, `lualine.nvim`, `nvim-treesitter`, `nvim-lspconfig`, `nvim-cmp` (with `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `LuaSnip`), `nvim-autopairs`, `conform.nvim`, `aerial.nvim`, `cmake-tools.nvim`, `snacks.nvim`, `todo-comments.nvim`, `telescope.nvim`.
 
-### 3.16 Troubleshooting
+### 3.15 Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
@@ -436,7 +425,7 @@ The plugin specs include: `plenary.nvim`, `kanagawa.nvim`, `nvim-tree.lua`, `lua
 | Existing `.zshrc` / `.vimrc` / `nvim/` were replaced | Restore from the `.bak.YYYYMMDD_HHMMSS` file the script printed in `Backed up existing config to: …`. |
 | `WARN: missing RU translations for: …` on stderr | A message key exists in one language table but not the other. Harmless; the key falls back to its literal name. Please open an issue. |
 
-### 3.17 Using `mktermx` from other scripts
+### 3.16 Using `mktermx` from other scripts
 
 `mktermx` is safe to drive from a script when you use `--force` (which also skips the non‑Termux guard):
 
@@ -458,7 +447,7 @@ pkg update -y && pkg install -y git curl && \
   ~/mktermx/mktermx.sh --force
 ```
 
-### 3.18 Relationship to the other tools in this org
+### 3.17 Relationship to the other tools in this org
 
 `mktermx` is one of four small Bash utilities by the same author:
 
@@ -718,17 +707,17 @@ mktermx --lang=ru            # форма --lang=… тоже поддержив
 
 Если имя бэкапа уже занято (перезапуск в ту же секунду), добавляется счётчик: `.bak.YYYYMMDD_HHMMSS.1`, `.2`, …
 
-Сообщение `Backed up existing config to: …` укажет точный путь.
+Сообщение `Существующая конфигурация сохранена в: …` укажет точный путь.
 
 ### 3.7 Что происходит при сбое шага
 
 Сетевые зеркала падают, пакеты переименовываются, `pip` отвалится по таймауту. `mktermx` реагирует **сообщением о сбое и продолжением**:
 
 ```
-❎ Step failed (continuing): Installing Python dependencies...
+❎ Шаг не удался (продолжаем): Installing Python dependencies...
 ```
 
-Код выхода **100** от `pkg update` (есть обновления) трактуется как успех, а не сбой — это особенность Termux.
+Код выхода **100** (updates available) от `pkg update` трактуется как успех, а не сбой — это особенность Termux.
 
 Если хотите видеть, что именно делает каждый шаг, запустите с `--debug`:
 
@@ -738,29 +727,16 @@ mktermx --debug
 
 Это включает `set -x` на весь запуск.
 
-### 3.8 Не-Termux-хосты
-
-Если запустить `mktermx` на десктопном Linux, macOS или WSL:
-
-```
-This script is intended for Termux on Android. Continue anyway? [y/N]
-```
-
-- Ответ `n` (или Enter) → чистый выход.
-- Ответ `y` → продолжение. Шаги `pkg` завершатся ошибкой (на десктопе нет `pkg`), но конфиг-файлы Zsh, Vim и Neovim всё равно будут записаны. Полезно, если нужны только эти конфиги.
-
-С `--force` защита пропускается полностью (продолжает без вопросов).
-
-### 3.9 После запуска — следующие шаги
+### 3.8 После запуска — следующие шаги
 
 В конце вы увидите:
 
 ```
-Setup complete
-1. Restart Termux.
-2. Open Vim and run :PlugInstall
-3. Open Neovim — plugins install automatically.
-4. Run 'p10k configure' to set up your prompt.
+Установка завершена
+1. Перезапустите Termux.
+2. Откройте Vim и выполните :PlugInstall
+3. Откройте Neovim — плагины установятся автоматически.
+4. Выполните 'p10k configure' для настройки приглашения.
 ```
 
 Именно эти четыре действия доводят настройку до конца:
@@ -774,7 +750,9 @@ Setup complete
 
 `p10k configure` можно пропустить, если нравится конфиг по умолчанию из `~/.zshrc` — приглашение уже рендерится с разумными `LEFT_PROMPT_ELEMENTS` и `RIGHT_PROMPT_ELEMENTS`.
 
-### 3.10 Пример: свежая установка Termux
+> На данном этапе возможны различные ошибки и сообщения, но они уже не относятся к работе самого скрипта и решаются знаниями и умениями пользователя. 
+
+### 3.9 Пример: свежая установка Termux
 
 ```bash
 # На свежем Termux
@@ -788,7 +766,7 @@ chmod +x mktermx.sh
 
 Ответьте на выбор языка, просмотрите план, ответьте `y`. Дождитесь завершения шагов. Перезапустите Termux. Запустите `:PlugInstall` в Vim. Откройте `nvim`. Запустите `p10k configure`.
 
-### 3.11 Пример: повторный запуск после частичного сбоя
+### 3.10 Пример: повторный запуск после частичного сбоя
 
 Если сбойный сетевой шаг и хотите повторить:
 
@@ -803,7 +781,7 @@ mktermx --force
 
 В итоге рядом с новыми конфигами будет свежий набор `.bak.*` файлов; старые никогда не теряются.
 
-### 3.12 Кроссплатформенные примечания
+### 3.11 Кроссплатформенные примечания
 
 |Платформа|Примечания|
 |---|---|
@@ -814,7 +792,7 @@ mktermx --force
 
 **Конфиг-файлы Zsh / Vim / Neovim** переносимы — работают на любой Unix-подобной системе. Только шаг **установки пакетов** специфичен для Termux.
 
-### 3.13 Сгенерированная конфигурация Zsh
+### 3.12 Сгенерированная конфигурация Zsh
 
 `~/.zshrc`, который пишет скрипт, включает:
 
@@ -833,7 +811,7 @@ mktermx --force
 
 Каждый внешний инструмент защищён `command -v` или `[[ -d ]]`, поэтому отсутствующий бинарник не засоряет вывод ошибками при каждом старте шелла.
 
-### 3.14 Сгенерированная конфигурация Vim
+### 3.13 Сгенерированная конфигурация Vim
 
 `~/.vimrc` использует **vim-plug** и ставит 12 плагинов:
 
@@ -868,7 +846,7 @@ mktermx --force
 
 Запустите `:PlugInstall` в Vim **после** завершения настройки, чтобы скачать все плагины.
 
-### 3.15 Сгенерированная конфигурация Neovim
+### 3.14 Сгенерированная конфигурация Neovim
 
 `~/.config/nvim/` содержит:
 
@@ -893,7 +871,7 @@ lua/
 
 В спецификациях плагинов: `plenary.nvim`, `kanagawa.nvim`, `nvim-tree.lua`, `lualine.nvim`, `nvim-treesitter`, `nvim-lspconfig`, `nvim-cmp` (с `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `LuaSnip`), `nvim-autopairs`, `conform.nvim`, `aerial.nvim`, `cmake-tools.nvim`, `snacks.nvim`, `todo-comments.nvim`, `telescope.nvim`.
 
-### 3.16 Устранение неполадок
+### 3.15 Устранение неполадок
 
 |Симптом|Решение|
 |---|---|
@@ -910,7 +888,7 @@ lua/
 |Существующие `.zshrc` / `.vimrc`/ `nvim/` были заменены|Восстановите из файла `.bak.YYYYMMDD_HHMMSS`, путь которого скрипт выводил в `Backed up existing config to: …`.|
 |`WARN: missing RU translations for: …` в stderr|Ключ сообщения есть в одной языковой таблице, но отсутствует в другой. Безвредно; ключ отобразится своим буквальным именем. Пожалуйста, создайте issue.|
 
-### 3.17 Использование `mktermx` из других скриптов
+### 3.16 Использование `mktermx` из других скриптов
 
 `mktermx` безопасно запускать из скрипта с `--force` (он также пропускает защиту от не-Termux):
 
@@ -932,7 +910,7 @@ pkg update -y && pkg install -y git curl && \
   ~/mktermx/mktermx.sh --force
 ```
 
-### 3.18 Связь с другими инструментами этой организации
+### 3.17 Связь с другими инструментами этой организации
 
 `mktermx` — один из четырёх небольших Bash-утилит того же автора:
 
