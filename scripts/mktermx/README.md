@@ -114,7 +114,7 @@ Removing installed **packages** is outside the scope of this script — use `pkg
 
 | Dependency | Purpose | Install |
 |------------|---------|---------|
-| **Termux** (Android) | the whole environment | [F‑Droid](https://f-droid.org/packages/com.termux/) or the Play Store |
+| **Termux** (Android) | the whole environment | [F‑Droid](https://f-droid.org/packages/com.termux/) ❌ not the Play Store |
 | `bash` | the script itself | Termux ships bash |
 | `git` | cloning Oh My Zsh, plugins, plug.vim, lazy.nvim | `pkg install git` |
 | `curl` | downloading `plug.vim`, Oh My Zsh installer | `pkg install curl` |
@@ -545,7 +545,7 @@ mktermx
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — здесь просто косметика. Все следующие варианты запуска равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — здесь просто косметика. Все следующие варианты установки и запуска равнозначны:
 
 ```bash
 # На уровне пользователя (рекомендуется внутри Termux)
@@ -573,7 +573,7 @@ ls -d ~/.zshrc.bak.* ~/.vimrc.bak.* ~/.config/nvim.bak.* 2>/dev/null
 chsh -s bash
 ```
 
-Удаление установленных **пакетов** выходит за рамки этого скрипта — используйте `pkg uninstall <name>` для того, что больше не нужно.
+⚠️ Удаление установленных **пакетов** выходит за рамки этого скрипта — используйте `pkg uninstall <name>` для того, что больше не нужно.
 
 ---
 
