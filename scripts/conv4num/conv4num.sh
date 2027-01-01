@@ -9,7 +9,7 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: bc (Basic Calculator) — optional; built-in fallback used.
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-02-20 22:14:58
 #       VERSION: 2.4
@@ -17,7 +17,7 @@
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2026 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
