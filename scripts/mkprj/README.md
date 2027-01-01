@@ -12,7 +12,7 @@ Interactive project scaffolder for **Bash**, **C**, **C++**, **Python**, and **R
 
 ## 0. What this script is for
 
-`mkprj` creates a ready‑to‑build project skeleton so you don't have to hand‑write boilerplate every time you start something new. It is **not** a package manager and **not** a build system — it just lays down a sensible layout plus a working starter file set for each language.
+`mkprj` creates a ready‑to‑build project skeleton so you don't have to hand‑write boilerplate every time you start something new. ⚠️ It is **not** a package manager and **not** a build system — it just lays down a sensible layout plus a working starter file set for each language.
 
 ### Project types
 
@@ -39,7 +39,7 @@ Interactive project scaffolder for **Bash**, **C**, **C++**, **Python**, and **R
 10. **Makes the initial commit** with a message you provide (default: `Initial commit`).
 11. **Prints next steps** (how to `cd` into the project and build it).
 
-It is deliberately conservative: **no `cd`**, **no silent overwrites**, **no `rm`**, and **no `git init` inside an existing repository**.
+It is deliberately conservative 🧐 : **no `cd`**, **no silent overwrites**, **no `rm`**, and **no `git init` inside an existing repository**.
 
 ---
 
@@ -49,8 +49,8 @@ It is deliberately conservative: **no `cd`**, **no silent overwrites**, **no `rm
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/mkprj.git
-cd mkprj
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/mkprj
 
 # 2. Make it executable
 chmod +x mkprj.sh
@@ -410,41 +410,21 @@ Because the type and name prompts are interactive, `mkprj` is not well suited fo
 `--force` is safe to use in CI when you *do* have a TTY (e.g. a pseudo‑terminal), and `--dry-run` is safe to use anywhere.
 
 ---
-
-## Version & author
-
-- **Version:** 2.5 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `mkprj.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
-
----
 ---
 
 ## Русская версия
 
-Вот полная русская версия README — структура, кодовые блоки, план создания и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
-
 # mkprj
 
-Интерактивный генератор каркасов проектов для **Bash**, **C**, **C++**, **Python** и **Rust** — с планом сухого запуска (dry-run), безопасным созданием файлов и автоматической инициализацией Git.
+Интерактивный генератор проектов для **Bash**, **C**, **C++**, **Python** и **Rust** — с демонстрационным запуском изменений (dry-run), безопасным созданием файлов и автоматической инициализацией Git.
 
-`mkprj` спрашивает, какой проект нужен, куда его положить и как назвать. Затем показывает **план со всеми файлами и папками**, которые собирается создать, запрашивает подтверждение, разворачивает каркас, инициализирует репозиторий Git и делает начальный коммит. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
+`mkprj` делает запрос о типе проекта, месте расположения и наименовании. Затем показывает **план со всеми файлами и папками**, которые собирается создать, запрашивает подтверждение, разворачивает структуру, инициализирует репозиторий Git и делает начальный коммит. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
 
 ---
 
 ## 0. Для чего нужен этот скрипт
 
-`mkprj` создаёт готовый к сборке каркас проекта, чтобы не набирать boilerplate вручную каждый раз, когда вы начинаете что-то новое. Он **не** пакетный менеджер и **не** система сборки — он лишь раскладывает разумную структуру и рабочий стартовый набор файлов для каждого языка.
+`mkprj` создаёт готовый к сборке каркас проекта, чтобы не набирать boilerplate вручную каждый раз, когда вы начинаете что-то новое. ⚠️ Он **не** пакетный менеджер и **не** система сборки — он лишь раскладывает разумную структуру и рабочий стартовый набор файлов для каждого языка.
 
 ### Типы проектов
 
@@ -465,13 +445,13 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 4. **Показывает план** со списком всех каталогов и файлов, которые будут созданы.
 5. **Отказывается перезаписывать существующие файлы** — всё, что уже есть, помечается как `skip (exists)`, а не затирается.
 6. **Запрашивает подтверждение** (пропускается с `--force`).
-7. **Создаёт каркас**.
+7. **Создаёт структуру**.
 8. **Инициализирует Git** — если целевой каталог уже является Git-репозиторием, Git-шаги пропускаются, чтобы не трогать существующую историю и незакоммиченные изменения.
 9. **Создаёт `.gitignore`** (если такой ещё не существует).
 10. **Делает начальный коммит** с заданным вами сообщением (по умолчанию: `Initial commit`).
 11. **Выводит следующие шаги** (как перейти в проект и собрать его).
 
-Скрипт намеренно консервативен: **без `cd`**, **без тихих перезаписей**, **без `rm`** и **без `git init` внутри существующего репозитория**.
+Скрипт намеренно консервативен 🧐 : **без `cd`**, **без тихих перезаписей**, **без `rm`** и **без `git init` внутри существующего репозитория**.
 
 ---
 
@@ -843,25 +823,9 @@ DRY RUN — nothing was created.
 
 ---
 
-## Версия и автор
-
-- **Версия:** 2.5 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `mkprj.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
-
----
-
-Привычные два замечания:
-
-1. **Весь вывод программы** (`Select project type`, `Project creation plan`, `Where should the project be created?` и т. д.) оставил как есть — это дословные строки скрипта. Если скрипт сам умеет показывать их по-русски, можно заменить блоки примеров на русские копии вывода — но тогда они обязаны совпадать с реальным поведением байт в байт.
-2. **В §3.12 пример сессии** тоже не переводил по той же причине — включая `Initial commit created: Initial commit`.
-
-Кстати, из трёх ваших README у этого самый богатый интерактивный сценарий, так что если планируете показать русское меню на скриншоте или в GIF — это будет нагляднее любого перевода интерфейсных строк в тексте. Могу собрать перевод в `README.ru.md` с перекрёстными ссылками, как предлагал раньше — скажите только.
