@@ -478,7 +478,7 @@ Because the setup prompts are interactive, `mkrepo` is not well suited for unatt
 
 ### 3.20 Relationship to `mkprj`
 
-This repository pairs with [`mkprj`](https://github.com/al-sapsan/mkprj) — a project scaffolder for Bash, C, C++, Python, and Rust that creates a **language‑specific** project layout plus a `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
+This repository pairs with [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — a project scaffolder for Bash, C, C++, Python, and Rust that creates a **language‑specific** project layout plus a `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
 
 | | `mkrepo` | `mkprj` |
 |--|----------|---------|
@@ -981,7 +981,7 @@ $ mkrepo --dry-run ~/src
 |Файлы сборки|нет|`Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`|
 |Лучше всего для|быстрых репозиториев, репозиториев документации, полиглот-репозиториев|реальных языковых проектов, которые нужно собирать|
 
-Если нужен просто репозиторий — берите `mkrepo`; если нужен собираемый проект — `mkprj`.
+Если нужен просто репозиторий — используйте `mkrepo`; если нужен собираемый проект — `mkprj`.
 
 ---
 
