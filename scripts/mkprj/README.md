@@ -230,7 +230,7 @@ Anything after `--` is treated as the target directory (useful for paths startin
 mkprj -- -weird-dir
 ```
 
-> **Important:** the **project type and name are always asked interactively**. `mkprj` has no non‑interactive “create this exact project” mode — it requires a TTY on stdin (`stdin is not a TTY; pass --lang and arguments explicitly` otherwise). `--force` only skips the *confirmation* prompt, not the type/name prompts.
+> **🔥 Important:** the **project type and name are always asked interactively**. `mkprj` has no non‑interactive “create this exact project” mode — it requires a TTY on stdin (`stdin is not a TTY; pass --lang and arguments explicitly` otherwise). `--force` only skips the *confirmation* prompt, not the type/name prompts.
 
 ### 3.4 Dry run
 
@@ -296,7 +296,7 @@ Directory already exists: /home/me/src/my-c-tool
 Use it anyway? Existing files may be overwritten. [y/N]
 ```
 
-Answering `n` (or pressing Enter) aborts without creating anything. Answering `y` proceeds — but **existing files are still not overwritten**: each file is created only if it does not already exist, and skipped ones are printed as `skip (exists)`.
+Answering `n` (or pressing Enter) aborts without creating anything. Answering `y` proceeds — but ⚠️ **existing files are still not overwritten**: each file is created only if it does not already exist, and skipped ones are printed as `skip (exists)`.
 
 ### 3.9 What happens if the target is already a Git repository
 
@@ -485,7 +485,7 @@ mkprj
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому суффикс `.sh` — чисто косметика. Все эти варианты равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — это дань моде и не более. Все следующие варианты равнозначны:
 
 ```bash
 # На уровне пользователя
@@ -511,7 +511,7 @@ rm -f ~/.config/mkprj/lang      # опционально — удаляет со
 
 ## 2. Зависимости
 
-`mkprj` требует совсем немного. Строго обязателен только `git`.
+`mkprj` требует дополнительно и строго обязательно только `git`.
 
 ### Обязательные
 
@@ -542,7 +542,7 @@ sudo zypper install git
 brew install git
 ```
 
-Если `git` отсутствует, `mkprj` сразу завершается с ошибкой `git not found; install git and retry.`
+Если `git` отсутствует, `mkprj` сразу завершается с ошибкой `git не найден; установите git и повторите.`
 
 > **Примечание:** `mkprj` использует `git -C <path>` для всех Git-операций, поэтому никогда не меняет рабочий каталог вашего шелла.
 
@@ -558,7 +558,7 @@ brew install git
 |**Python**|Python ≥ 3.8, `pip`, опционально `pytest`|`sudo apt install python3 python3-pip`|
 |**Rust**|`rustc` + `cargo`|`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh`|
 
-`mkprj` **не** проверяет их наличие — он просто записывает файлы. Ошибки сборки проявятся только при запуске сгенерированной команды сборки.
+⚠️ `mkprj` **не** проверяет их наличие — он просто записывает файлы. Ошибки сборки проявятся только при запуске сгенерированной команды сборки.
 
 ---
 
@@ -570,30 +570,30 @@ brew install git
 mkprj
 ```
 
-Вас проведут по шагам:
+Пример:
 
 ```
 ══════════════════════════════════════════════════════════════
-🎯 Select project type
+🎯 Выберите тип проекта
 ══════════════════════════════════════════════════════════════
-  1) Bash Script Project
-  2) C Project
-  3) C++ Project
-  4) Python Project
-  5) Rust Project
-  6) Custom / Generic
-Select> 2
-Where should the project be created? [default: current directory] ~/src
-Project name (lowercase, dashes): my-c-tool
+  1) Проект на Bash
+  2) Проект на C
+  3) Проект на C++
+  4) Проект на Python
+  5) Проект на Rust
+  6) Свой / универсальный
+Выбор> 2
+Где создать проект? [по умолчанию: текущий каталог] ~/src
+Имя проекта (строчные буквы, дефисы): my-c-tool
 ```
 
 Затем выводится **план**:
 
 ```
-📋 Project creation plan
-Location: /home/me/src/my-c-tool
-Language: c
-Files and folders to create:
+📋 План создания проекта
+Расположение: /home/me/src/my-c-tool
+Язык: c
+Файлы и каталоги к созданию:
   📁 /home/me/src/my-c-tool
   📁 /home/me/src/my-c-tool/src/core
   📁 /home/me/src/my-c-tool/src/utils
@@ -608,7 +608,7 @@ Files and folders to create:
   📄 /home/me/src/my-c-tool/Makefile
   📄 /home/me/src/my-c-tool/CMakeLists.txt
 
-Proceed and create the project? [Y/n] y
+Создать проект? [Y/n] y
 ```
 
 Затем создаются файлы, инициализируется Git и запрашивается сообщение начального коммита (по умолчанию `Initial commit`).
@@ -642,30 +642,20 @@ Usage: mkprj [options] [directory]
 mkprj -- -weird-dir
 ```
 
-> **Важно:** **тип и имя проекта всегда запрашиваются интерактивно**. У `mkprj` нет неинтерактивного режима «создай вот такой проект» — ему нужен TTY на stdin (иначе: `stdin is not a TTY; pass --lang and arguments explicitly`). `--force` пропускает только запрос _подтверждения_, но не запросы типа и имени.
+> **🔥 Важно:** **тип и имя проекта всегда запрашиваются интерактивно**. У `mkprj` нет неинтерактивного режима «создай вот такой проект» — ему нужен TTY на stdin (иначе: `stdin не является TTY; передайте --lang и аргументы явно`). `--force` пропускает только запрос _подтверждения_, но не запросы типа и имени.
 
-### 3.4 Сухой запуск (dry run)
+### 3.4 Пробный запуск (dry run)
 
-Посмотреть план без изменений на файловой системе:
+Посмотреть план без изменений в файловой системе:
 
 ```bash
 mkprj --dry-run
 mkprj -n ~/src
 ```
 
-Вы по-прежнему отвечаете на запросы типа и имени и видите полный план, но ничего не создаётся, а скрипт завершается сообщением `DRY RUN — nothing was created.`
+Вы по-прежнему отвечаете на запросы типа и имени и видите полный план, но ничего не создаётся, а скрипт завершается сообщением `ПРОБНЫЙ ЗАПУСК — ничего не создано.`
 
-### 3.5 Режим force (CI / скрипты)
-
-Пропуск запроса подтверждения после показа плана:
-
-```bash
-mkprj --force
-```
-
-Запросы меню типа, каталога и имени всё равно появляются. `--force` лишь автоматически отвечает `Proceed and create the project? [Y/n]`.
-
-### 3.6 Управление языком
+### 3.5 Управление языком
 
 ```bash
 mkprj --lang en            # принудительно английский
@@ -676,7 +666,7 @@ mkprj --lang=ru            # форма --lang=… тоже поддержива
 
 Выбранный язык записывается в `~/.config/mkprj/lang` и используется при последующих запусках. Удалите этот файл, чтобы снова был предложен выбор.
 
-### 3.7 Проверка имени
+### 3.6 Проверка имени
 
 Имена проектов должны соответствовать шаблону:
 
@@ -694,33 +684,33 @@ mkprj --lang=ru            # форма --lang=… тоже поддержива
 Недопустимые имена завершают работу с сообщением:
 
 ```
-Invalid project name: Bad_Name (lowercase letters, digits, dashes only; at least 2 characters; must not start or end with a dash).
+Неверное имя проекта: ... (только строчные буквы, цифры, дефисы; минимум 2 символа; не должно начинаться или заканчиваться дефисом).
 ```
 
 Для Python и Rust дефисы внутренне заменяются на подчёркивания (`my-tool` → `my_tool`), чтобы имя пакета/крейта было корректным идентификатором. Имя каталога сохраняет дефис.
 
-### 3.8 Если целевой каталог уже существует
+### 3.7 Если целевой каталог уже существует
 
 Если `$TARGET_DIR/$PROJECT_NAME` уже существует, будет задан вопрос:
 
 ```
-Directory already exists: /home/me/src/my-c-tool
-Use it anyway? Existing files may be overwritten. [y/N]
+Каталог уже существует: /home/me/src/my-c-tool
+Использовать его? Существующие файлы могут быть перезаписаны. [y/N]
 ```
 
-Ответ `n` (или просто Enter) прерывает работу без создания чего-либо. Ответ `y` продолжит выполнение — но **существующие файлы всё равно не перезаписываются**: каждый файл создаётся только при его отсутствии, а пропущенные выводятся как `skip (exists)`.
+Ответ `n` (или просто Enter) прерывает работу без создания чего-либо. Ответ `y` продолжит выполнение — но ⚠️ **существующие файлы всё равно не перезаписываются**: каждый файл создаётся только при его отсутствии, а пропущенные выводятся как `skip (exists)`.
 
-### 3.9 Если цель — уже Git-репозиторий
+### 3.8 Если цель — уже Git-репозиторий
 
 Если существует `$FULL_PATH/.git`, `mkprj` полностью пропускает `git init`, `git add` и `git commit` и выводит:
 
 ```
-Git repository already exists; skipping init.
+Git-репозиторий уже существует; инициализация пропущена.
 ```
 
 Это защищает от случайного закоммичивания ваших прежних незакоммиченных изменений.
 
-### 3.10 Требование к Git-идентичности
+### 3.9 Требование к Git-идентичности
 
 Начальный коммит использует `git commit`, которому нужны настроенные `user.name` и `user.email`:
 
@@ -729,18 +719,18 @@ git config --global user.name  "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-Если коммит не удаётся, `mkprj` выводит `git commit failed (check user.name / user.email in git config).` и продолжает работу (файлы проекта всё равно создаются).
+Если коммит не удаётся, `mkprj` выводит `git commit не удался (проверьте user.name / user.email в git config).` и продолжает работу (файлы проекта всё равно создаются).
 
-### 3.11 Следующие шаги после создания
+### 3.10 Следующие шаги после создания
 
 В конце успешного запуска `mkprj` выводит:
 
 ```
-Next steps:
+Дальнейшие шаги:
   cd /home/me/src/my-c-tool
   make
   cmake -B build && cmake --build build
-  # run your project
+  # запустите проект
 ```
 
 Команды зависят от типа проекта:
@@ -753,43 +743,43 @@ Next steps:
 |Python|_(нет — используйте `python -m` или `pip install -e .`)_|
 |Generic|_(нет)_|
 
-### 3.12 Пример: создание Rust-проекта
+### 3.11 Пример: создание Rust-проекта
 
 ```bash
 $ mkprj ~/src
-Select> 5
-Where should the project be created? [default: current directory] ~/src
-Project name (lowercase, dashes): my-rust-tool
+Выбор> 5
+Где создать проект? [по умолчанию: текущий каталог] ~/src
+Имя проекта (строчные буквы, дефисы): my-rust-tool
 ...
-Proceed and create the project? [Y/n] y
-📦 Creating project...
+Создать проект? [Y/n] y
+📦 Создание проекта...
 ✓ created /home/me/src/my-rust-tool
 ✓ created /home/me/src/my-rust-tool/Cargo.toml
 ✓ created /home/me/src/my-rust-tool/src/main.rs
 ✓ created /home/me/src/my-rust-tool/src/lib.rs
 ✓ created /home/me/src/my-rust-tool/tests/basic.rs
-Initializing Git repository...
-Creating initial commit...
-Initial commit message [default: Initial commit]:
-✓ Initial commit created: Initial commit
+Инициализация Git-репозитория...
+Создание первого коммита...
+Сообщение первого коммита [по умолчанию: Initial commit]:
+✓ Первый коммит создан: Initial commit
 ```
 
 В `Cargo.toml` используется `name = "my_rust_tool"` (с подчёркиваниями), а папка остаётся `my-rust-tool`, при этом `tests/basic.rs` ссылается на правильное имя крейта.
 
-### 3.13 Пример: dry run перед созданием C-проекта
+### 3.12 Пример: dry run перед созданием C-проекта
 
 ```bash
 $ mkprj --dry-run ~/src
-Select> 2
+Выбор> 2
 ...
-📋 Project creation plan
-Location: /home/me/src/my-c-tool
-Language: c
+📋 План создания проекта
+Расположение: /home/me/src/my-c-tool
+Язык: c
 ...
-DRY RUN — nothing was created.
+ПРОБНЫЙ ЗАПУСК — ничего не создано.
 ```
 
-### 3.14 Кроссплатформенные примечания
+### 3.13 Кроссплатформенные примечания
 
 |Платформа|Примечания|
 |---|---|
@@ -798,20 +788,20 @@ DRY RUN — nothing was created.
 |**WSL**|То же, что Linux.|
 |**Git Bash / MSYS2**|Работает. `git` ставится вместе с Git for Windows. Bash-проект использует шебанги `#!/usr/bin/env bash`, которые Git Bash понимает.|
 
-### 3.15 Устранение неполадок
+### 3.14 Устранение неполадок
 
 |Симптом|Решение|
 |---|---|
-|`git not found; install git and retry.`|Установите `git` (см. §2).|
-|`stdin is not a TTY; pass --lang and arguments explicitly`|Вы передали что-то в `mkprj` через пайп или запустили без терминала. Запросы типа и имени требуют интерактивного ввода.|
-|`Invalid project name: …`|В имени есть заглавные буквы, подчёркивания, дефисы в начале/конце либо короче 2 символов. См. §3.7.|
-|`git commit failed (check user.name / user.email in git config).`|Выполните `git config --global user.name "…"` и `git config --global user.email "…"` (см. §3.10).|
-|`Directory already exists: …`, затем прерывание|Вы ответили `n` на вопрос _Use it anyway?_. Перезапустите и ответьте `y` либо выберите другое имя.|
+|`git не найден; установите git и повторите.`|Установите `git` (см. §2).|
+|`stdin не является TTY; передайте --lang и аргументы явно`|Вы передали что-то в `mkprj` через пайп или запустили без терминала. Запросы типа и имени требуют интерактивного ввода.|
+|`Неверное имя проекта: …`|В имени есть заглавные буквы, подчёркивания, дефисы в начале/конце либо короче 2 символов. См. §3.7.|
+|`git commit не удался (проверьте user.name / user.email в git config).`|Выполните `git config --global user.name "…"` и `git config --global user.email "…"` (см. §3.10).|
+|`Каталог уже существует: …`, затем прерывание|Вы ответили `n` на вопрос _Use it anyway?_. Перезапустите и ответьте `y` либо выберите другое имя.|
 |Файлы помечены как `skip (exists)`|`mkprj` никогда не перезаписывает существующие файлы. Удалите или переместите файл, если хотите его перегенерировать.|
-|`Git repository already exists; skipping init.`|В целевом каталоге уже был `.git`. `mkprj` его не тронул. Удалите `.git`, если нужна новая история.|
+|`Git-репозиторий уже существует; инициализация пропущена.`|В целевом каталоге уже был `.git`. `mkprj` его не тронул. Удалите `.git`, если нужна новая история.|
 |`WARN: missing RU translations for: …` в stderr|Ключ сообщения есть в одной языковой таблице, но отсутствует в другой. Безвредно; ключ отобразится своим буквальным именем. Пожалуйста, создайте issue.|
 
-### 3.16 Использование `mkprj` из других скриптов
+### 3.15 Использование `mkprj` из других скриптов
 
 Поскольку запросы типа и имени интерактивны, `mkprj` плохо подходит для полностью автоматизированных сценариев. Для скриптов либо:
 
@@ -819,7 +809,7 @@ DRY RUN — nothing was created.
 - используйте `--dry-run` для предпросмотра, либо
 - копируйте файлы шаблонов напрямую при массовом создании проектов.
 
-`--force` безопасен в CI, если TTY у вас _есть_ (например, псевдотерминал), а `--dry-run` безопасен где угодно.
+`--force` безопасен в CI, если у вас _есть_ TTY (например, псевдотерминал), а `--dry-run` везде безопасен.
 
 ---
 
