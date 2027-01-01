@@ -8,7 +8,7 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: git, (optional: cargo for Rust, gcc for C/C++)
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-02-06 22:00:03
 #       VERSION: 2.5
@@ -16,7 +16,7 @@
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2026 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
