@@ -8,7 +8,7 @@
 #                See README.md for details.
 #
 #  REQUIREMENTS: ROS2, colcon (optional for --rebuild), dpkg-query (for APT)
-#        AUTHOR: Oleg Sokolov (Al`Sapsan)
+#        AUTHOR: Oleg Sokolov (Al'Sapsan)
 #        GitHub: https://github.com/al-sapsan
 #       CREATED: 2026-12-26 15:22:20
 #       VERSION: 1.8
@@ -16,7 +16,7 @@
 #       LICENSE: MIT License
 #
 #      SPDX-License-Identifier: MIT
-#      Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+#      Copyright (c) 2026 Oleg Sokolov (Al'Sapsan)
 # ==============================================================================
 
 set -Eeuo pipefail
