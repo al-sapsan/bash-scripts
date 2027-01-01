@@ -26,7 +26,7 @@ Safely erase files older than N days from a chosen directory — with a plan, a 
 8. **Writes a log** to `~/.local/state/old2rm/old2rm_YYYYMMDD_HHMMSS.log` with the timestamp, target, days, planned count, deleted count, failed count, and the per‑file sizes.
 9. **Prints `✅ Done.`**
 
-It is deliberately conservative: **never deletes without showing the plan first**, **never runs on system roots**, **survives `find` permission errors** (warns and continues with what it could read), and **records what it did**.
+It is deliberately conservative 🧐 : **never deletes without showing the plan first**, **never runs on system roots**, **survives `find` permission errors** (warns and continues with what it could read), and **records what it did**.
 
 ### What it does *not* do
 
@@ -43,8 +43,8 @@ It is deliberately conservative: **never deletes without showing the plan first*
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/old2rm.git
-cd old2rm
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/old2rm
 
 # 2. Make it executable
 chmod +x old2rm.sh
@@ -131,7 +131,7 @@ sudo apt-get install -y findutils coreutils gawk
 | **macOS / BSD** | BSD `stat -f %z` is used automatically as a fallback. `find -mtime +N` semantics match GNU (`N+1` days or more). Fully supported. |
 | **WSL** | Same as Linux. |
 | **Git Bash / MSYS2** | Works with the bundled GNU tools. |
-| **Termux (Android)** | Works — `find`, `stat`, `awk` from `coreutils` / `findutils`. Note that Termux's `/sdcard` is often not writable through standard `rm`; the per‑file failure is reported. |
+| **Termux (Android)** | Works — `find`, `stat`, `awk` from `coreutils` / `findutils`. ⚠️ Note that Termux's `/sdcard` is often not writable through standard `rm`; the per‑file failure is reported. |
 
 ---
 
@@ -153,7 +153,7 @@ Then the age menu appears:
 
 ```
 ══════════════════════════════════════════════════════════════
-How old must files be to be deleted?
+Delete files older than ...
 ══════════════════════════════════════════════════════════════
    1) 1 day
    2) 2 days
@@ -450,62 +450,43 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 | Tool | What it does |
 |------|--------------|
 | **`old2rm`** (this) | Delete files older than N days, safely |
-| [`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
-| [`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
-| [`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
+| [`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
+| [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding |
+| [`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
 `old2rm` is the only one that **destroys data** — which is why it goes to extra lengths with the plan, the confirmation prompt, the dangerous‑target guard, and the log.
 
----
-
-## Version & author
-
-- **Version:** 2.3 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `old2rm.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
 ---
 ---
 
 ## Русская версия
 
-Вот полная русская версия README — структура, кодовые блоки, таблицы и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
-
 # old2rm
 
-Безопасно удаляет файлы старше N дней из выбранного каталога — с планом, запросом подтверждения, режимом сухого запуска (dry-run) и логом всего, что было удалено.
+Безопасно удаляет файлы старше N дней из выбранного каталога — с планом, запросом подтверждения, режимом пробного запуска (dry-run) и логом всего, что было удалено.
 
-`old2rm` находит файлы в целевом каталоге, которые старше N дней, выводит **план** того, что собирается удалить (с размерами и суммой), запрашивает подтверждение, а затем удаляет их по одному. Он отказывается работать с опасными целями (`/`, `$HOME`, системные каталоги), поддерживает нумерованное меню возраста с произвольным значением и после каждого запуска пишет лог с меткой времени в `~/.local/state/old2rm/`. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
+`old2rm` находит файлы в целевом каталоге, которые старше N дней, выводит **план** того, что собирается удалить (с размерами и суммой), запрашивает подтверждение, а затем удаляет их по одному. Он отказывается работать с опасными целями (`/`, `$HOME`, системные каталоги), поддерживает нумерованное меню датирования с произвольным значением и после каждого запуска пишет лог с меткой времени в `~/.local/state/old2rm/`. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
 
 ---
 
 ## 0. Для чего нужен этот скрипт
 
-`old2rm` — **безопасный фронтенд к `find -mtime` + `rm`**. Он превращает двухшаговый танец «сначала посмотри, потом удали» в один управляемый диалог, где вы всегда видите ровно то, что сейчас исчезнет, сколько места это освободит и где хранится запись об удалении.
+`old2rm` — **безопасный фронтенд к `find -mtime` + `rm`**. Он превращает танцы с бубном вокруг «сначала посмотри, потом удали» в один управляемый диалог, где вы всегда видите ровно то, что сейчас исчезнет, сколько места это освободит и где хранится запись об удалении.
 
 ### Что делает каждый запуск
 
-1. **Спрашивает целевой каталог** (или принимает его позиционным аргументом). Ведущий `~` раскрывается.
+1. **Запрашивает целевой каталог** (или принимает его позиционным аргументом). Ведущий `~` раскрывается.
 2. **Отказывается работать с опасными целями** — `/`, `/home`, `/usr`, `/var`, `/etc`, `/opt`, `/root`, `/Users`, `$HOME` и любые предки `$HOME`.
-3. **Спрашивает возраст файлов** — через нумерованное меню (1, 2, 3, 7, 14, 30, 90 дней или произвольное число 1–3650), если не передан `--days`.
-4. **Сканирует** через `find -type f -mtime +N`, используя `-print0`, чтобы имена файлов с пробелами и переводами строк выжили.
+3. **Спрашивает датирование файлов** — через нумерованное меню (1, 2, 3, 7, 14, 30, 90 дней или произвольное число 1–3650), если не передан `--days`.
+4. **Сканирует** через `find -type f -mtime +N`, используя `-print0`, чтобы найти имена файлов с пробелами и переводами строк.
 5. **Выводит план** — каждый подходящий файл с размером, отсортированный по пути, плюс итог в Б / КБ / МБ / ГБ.
 6. **Запрашивает подтверждение** (пропускается с `--force`, сокращается `--dry-run`).
 7. **Удаляет файлы по одному**, сообщая об успехе или сбое каждого, и считает, сколько удалено и сколько места освобождено.
 8. **Пишет лог** в `~/.local/state/old2rm/old2rm_YYYYMMDD_HHMMSS.log` с меткой времени, целью, числом дней, запланированным количеством, удалённым, сбойным и размерами по каждому файлу.
 9. **Выводит `✅ Done.`**
 
-Скрипт намеренно консервативен: **никогда не удаляет, не показав сначала план**, **никогда не запускается на системных корнях**, **выживает при ошибках прав `find`** (предупреждает и продолжает с тем, что удалось прочитать) и **записывает, что сделал**.
+Скрипт намеренно консервативен 🧐 : **никогда не удаляет, не показав сначала план**, **никогда не запускается на системных корнях**, **работает при ошибках прав `find`** (предупреждает и продолжает с тем, что удалось прочитать) и **записывает, что сделал**.
 
 ### Чего он _не_ делает
 
@@ -522,8 +503,8 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 
 ```bash
 # 1. Клонируйте (или скопируйте скрипт рядом со своим проектом)
-git clone https://github.com/al-sapsan/old2rm.git
-cd old2rm
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/old2rm
 
 # 2. Сделайте исполняемым
 chmod +x old2rm.sh
@@ -546,7 +527,7 @@ old2rm
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому суффикс `.sh` — чисто косметика. Все эти варианты равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — не играет роли. Все следующие варианты установки и запуска равнозначны:
 
 ```bash
 # На уровне пользователя
@@ -610,7 +591,7 @@ sudo apt-get install -y findutils coreutils gawk
 |**macOS / BSD**|BSD `stat -f %z` автоматически используется как откат. Семантика `find -mtime +N` совпадает с GNU (N+1 день и старше). Полностью поддерживается.|
 |**WSL**|То же, что Linux.|
 |**Git Bash / MSYS2**|Работает с входящими в комплект GNU-инструментами.|
-|**Termux (Android)**|Работает — `find`, `stat`, `awk` из `coreutils` / `findutils`. Учтите, что `/sdcard` в Termux часто недоступен для записи через стандартный `rm`; сбой по каждому файлу будет отражён в отчёте.|
+|**Termux (Android)**|Работает — `find`, `stat`, `awk` из `coreutils` / `findutils`. ⚠️ Учтите, что `/sdcard` в Termux часто недоступен для записи через стандартный `rm`; сбой по каждому файлу будет отражён в отчёте.|
 
 ---
 
@@ -625,14 +606,14 @@ old2rm
 При первом запуске предлагается выбрать язык (сохраняется в `~/.config/old2rm/lang`). Затем выводится баннер, и вас ведут по шагам:
 
 ```
-Directory to clean: ~/Downloads
+Каталог для очистки: ~/Downloads
 ```
 
-Затем появляется меню возраста:
+Затем появляется меню датирования:
 
 ```
 ══════════════════════════════════════════════════════════════
-How old must files be to be deleted?
+Удалить файлы старше ...
 ══════════════════════════════════════════════════════════════
    1) 1 day
    2) 2 days
@@ -666,7 +647,7 @@ What I translated:
 5. Everything descriptive
 ```
 
-Мой перевод прервался посреди блока кода. Даю исправленную, полную версию с этого места.
+🔥 ⁉️ ‼️ Мой перевод прервался посреди блока кода. Даю исправленную, полную версию с этого места.
 
 Затем выводится план:
 
@@ -952,34 +933,20 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 |Инструмент|Что делает|
 |---|---|
 |**`old2rm`** (этот)|Безопасное удаление файлов старше N дней|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj)|каркасы языковых проектов (Bash, C, C++, Python, Rust)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo)|каркасы Git-репозиториев|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|[`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
+|[`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|каркасы языковых проектов (Bash, C, C++, Python, Rust)|
+|[`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|каркасы Git-репозиториев|
+|[`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
 `old2rm` — единственная утилита серии, которая **уничтожает данные**, — потому и обставлена с запасом: план, запрос подтверждения, защита от опасных целей и лог.
 
+
 ---
 
-## Версия и автор
-
-- **Версия:** 2.3 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `old2rm.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
 
----
-
-Привычные два замечания, но с одной оговоркой по моей ошибке: первый черновик ответа оборвался посреди блока кода §3.1 — в этом сообщении переведён весь документ целиком, от заголовка до лицензии, так что пользуйтесь этой версией.
-
-1. **Весь вывод программы** (`Directory to clean:`, `How old must files be…`, `Files to delete`, `Proceed and delete these files?`, `✓ removed`, `Log written to`, `✅ Done.` и т. д.) оставлен в оригинале — это дословные строки скрипта. Если скрипт умеет показывать их по-русски, блоки примеров можно заменить русскими копиями, но тогда они обязаны совпадать с реальным поведением байт в байт.
-2. **Комментарии в кодовых блоках** (например, `# Preview`, `# If the plan looks right, run again without --dry-run`, `# In a cron job or CI script`) я перевёл, так как это текст README-шника, а не вывод программы. Если они вам важны в оригинале — верните.
-
-Шестой README в серии. Если есть ещё — присылайте; предложение про сборку всех переводов в `README.ru.md`с перекрёстными ссылками по-прежнему в силе.
