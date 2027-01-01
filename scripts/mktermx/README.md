@@ -19,7 +19,7 @@ One‑shot Termux setup script — Zsh + Oh My Zsh + Powerlevel10k, Vim with vim
 | Area | What you get |
 |------|--------------|
 | **Shell** | Zsh as default shell, Oh My Zsh, Powerlevel10k theme, `zsh-autosuggestions`, `zsh-syntax-highlighting` |
-| **Vim for Bash and Python** | `~/.vimrc` with vim‑plug + 12 plugins (airline, NERDTree, gruvbox, fzf, auto‑pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm) |
+| **Vim for Bash and Python** | `~/.vimrc` with vim‑plug + 21 plugins (airline, NERDTree, gruvbox, fzf, auto‑pairs, commentary, bash-support, vim-pythonsense, black, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm, etc) |
 | **Neovim for C/C++** | `~/.config/nvim/` with lazy.nvim, LSP (clangd), nvim‑cmp, treesitter, conform.nvim, nvim‑autopairs, cmake‑tools, telescope, kanagawa, lualine, aerial, snacks |
 | **Embedded / robotics** | `build-essential`, `clang`, `lldb`, `cmake`, `ninja`, `python`, `nodejs`, `termux-api`, `universal-ctags`, `shellcheck`, `silversearcher-ag` |
 | **CLI tools** | `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `fzf`, `lazygit`, `yazi` (via TUR) |
@@ -118,6 +118,9 @@ Removing installed **packages** is outside the scope of this script — use `pkg
 | `bash` | the script itself | Termux ships bash |
 | `git` | cloning Oh My Zsh, plugins, plug.vim, lazy.nvim | `pkg install git` |
 | `curl` | downloading `plug.vim`, Oh My Zsh installer | `pkg install curl` |
+
+
+> The Google Play version of Termux has been abandoned since 2020. The Termux app there is stuck on an outdated build — Google won’t let developers publish updates containing new binaries that circumvent its policies. That’s why the developers withdrew the listing and migrated to F-Droid and GitHub.
 
 If you start from a very fresh Termux install:
 
@@ -490,7 +493,7 @@ pkg update -y && pkg install -y git curl && \
 |Область|Что вы получаете|
 |---|---|
 |**Shell**|Zsh как shell по умолчанию, Oh My Zsh, тема Powerlevel10k, `zsh-autosuggestions`, `zsh-syntax-highlighting`|
-|**Vim для Bash и Python**|`~/.vimrc` с vim-plug + 12 плагинов (airline, NERDTree, gruvbox, fzf, auto-pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm)|
+|**Vim для Bash и Python**|`~/.vimrc` с vim-plug + 21 плагин (airline, NERDTree, gruvbox, fzf, auto‑pairs, commentary, bash-support, vim-pythonsense, black, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm, etc)|
 |**Neovim для C/C++**|`~/.config/nvim/` с lazy.nvim, LSP (clangd), nvim-cmp, treesitter, conform.nvim, nvim-autopairs, cmake-tools, telescope, kanagawa, lualine, aerial, snacks|
 |**Embedded / робототехника**|`build-essential`, `clang`, `lldb`, `cmake`, `ninja`, `python`, `nodejs`, `termux-api`, `universal-ctags`, `shellcheck`, `silversearcher-ag`|
 |**CLI-инструменты**|`ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `fzf`, `lazygit`, `yazi` (через TUR)|
@@ -585,10 +588,12 @@ chsh -s bash
 
 |Зависимость|Назначение|Установка|
 |---|---|---|
-|**Termux** (Android)|вся среда|[![f-droid.org](https://favicon.yandex.net/favicon/v2/f-droid.org/?size=32&stub=1)F-Droid](https://f-droid.org/packages/com.termux/) или Play Store|
+|**Termux** (Android)|вся среда|[F‑Droid](https://f-droid.org/packages/com.termux/) ❌ категорически не использовать Play Store|
 |`bash`|сам скрипт|в Termux bash предустановлен|
 |`git`|клонирование Oh My Zsh, плагинов, plug.vim, lazy.nvim|`pkg install git`|
 |`curl`|скачивание `plug.vim`, установщика Oh My Zsh|`pkg install curl`|
+
+> Версия Termux в Google Play заброшена с 2020 года. Termux из Play Store застрял на старой сборке: Google не даёт разработчикам публиковать обновления с новыми бинарниками в обход их политик, поэтому команда сняла пакет с публикации и переехала на F-Droid и GitHub.
 
 Если стартуете с совсем свежего Termux:
 
