@@ -12,15 +12,15 @@ One‑shot Termux setup script — Zsh + Oh My Zsh + Powerlevel10k, Vim with vim
 
 ## 0. What this script is for
 
-`mktermx` turns a fresh (or half‑configured) **Termux** install into a comfortable development environment for **embedded and robotics work on Android**. It is intentionally a *workflow* script, not a package manager: it installs a curated set of packages, writes opinionated configs, and gets out of your way.
+`mktermx` turns a fresh (or half‑configured) **Termux** install into a comfortable development environment for **embedded and robotics work on Android**. ⚠️ It is intentionally a *workflow* script, not a package manager: it installs a curated set of packages, writes opinionated configs, and gets out of your way.
 
 ### What it sets up
 
 | Area | What you get |
 |------|--------------|
 | **Shell** | Zsh as default shell, Oh My Zsh, Powerlevel10k theme, `zsh-autosuggestions`, `zsh-syntax-highlighting` |
-| **Vim** | `~/.vimrc` with vim‑plug + 12 plugins (airline, NERDTree, gruvbox, fzf, auto‑pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm) |
-| **Neovim** | `~/.config/nvim/` with lazy.nvim, LSP (clangd), nvim‑cmp, treesitter, conform.nvim, nvim‑autopairs, cmake‑tools, telescope, kanagawa, lualine, aerial, snacks |
+| **Vim for Bash and Python** | `~/.vimrc` with vim‑plug + 12 plugins (airline, NERDTree, gruvbox, fzf, auto‑pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm) |
+| **Neovim for C/C++** | `~/.config/nvim/` with lazy.nvim, LSP (clangd), nvim‑cmp, treesitter, conform.nvim, nvim‑autopairs, cmake‑tools, telescope, kanagawa, lualine, aerial, snacks |
 | **Embedded / robotics** | `build-essential`, `clang`, `lldb`, `cmake`, `ninja`, `python`, `nodejs`, `termux-api`, `universal-ctags`, `shellcheck`, `silversearcher-ag` |
 | **CLI tools** | `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `fzf`, `lazygit`, `yazi` (via TUR) |
 | **Python** | `pynvim`, `black`, `flake8` |
@@ -53,8 +53,8 @@ It is deliberately conservative: **backs up existing configs** (with timestamped
 pkg install -y git curl
 
 # 2. Clone the repo
-git clone https://github.com/al-sapsan/mktermx.git
-cd mktermx
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/mktermx
 
 # 3. Make the script executable
 chmod +x mktermx.sh
@@ -473,13 +473,9 @@ pkg update -y && pkg install -y git curl && \
 
 ## Русская версия
 
-Вот полная русская версия README — структура, кодовые блоки, таблицы и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
-
 # mktermx
 
-Скрипт настройки Termux в один заход — Zsh + Oh My Zsh + Powerlevel10k, Vim с vim-plug, Neovim с lazy.nvim и тулчейн для embedded/робототехники, всё связанное воедино на Android.
+Скрипт настройки Termux в один проход — Zsh + Oh My Zsh + Powerlevel10k, Vim с vim-plug, Neovim с lazy.nvim и тулчейн для embedded/робототехники, всё связанное воедино на Android.
 
 `mktermx` показывает план всего, что собирается установить и настроить, запрашивает подтверждение, а затем проходит настройку шаг за шагом. Сбойный шаг (нет сети, глючит зеркало, пакет отсутствует) выводится в отчёт, но **не** прерывает остальной запуск. Существующие конфиги перед заменой бэкапятся с меткой времени. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
 
@@ -487,15 +483,15 @@ pkg update -y && pkg install -y git curl && \
 
 ## 0. Для чего нужен этот скрипт
 
-`mktermx` превращает свежую (или наполовину настроенную) установку **Termux** в комфортную среду разработки для **embedded- и робототехнической работы на Android**. Это намеренно _workflow_-скрипт, а не пакетный менеджер: он ставит подобранный набор пакетов, записывает конфиги со своим мнением и не мешает дальше.
+`mktermx` превращает свежую (или наполовину настроенную) установку **Termux** в комфортную среду разработки для **embedded- и робототехнической работы на Android**. ⚠️ Это _workflow_-скрипт, а не пакетный менеджер: он ставит подобранный набор пакетов, записывает конфиги и не мешает дальше.
 
 ### Что он настраивает
 
 |Область|Что вы получаете|
 |---|---|
 |**Shell**|Zsh как shell по умолчанию, Oh My Zsh, тема Powerlevel10k, `zsh-autosuggestions`, `zsh-syntax-highlighting`|
-|**Vim**|`~/.vimrc` с vim-plug + 12 плагинов (airline, NERDTree, gruvbox, fzf, auto-pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm)|
-|**Neovim**|`~/.config/nvim/` с lazy.nvim, LSP (clangd), nvim-cmp, treesitter, conform.nvim, nvim-autopairs, cmake-tools, telescope, kanagawa, lualine, aerial, snacks|
+|**Vim для Bash и Python**|`~/.vimrc` с vim-plug + 12 плагинов (airline, NERDTree, gruvbox, fzf, auto-pairs, commentary, fugitive, gitgutter, coc.nvim, ALE, Tagbar, floaterm)|
+|**Neovim для C/C++**|`~/.config/nvim/` с lazy.nvim, LSP (clangd), nvim-cmp, treesitter, conform.nvim, nvim-autopairs, cmake-tools, telescope, kanagawa, lualine, aerial, snacks|
 |**Embedded / робототехника**|`build-essential`, `clang`, `lldb`, `cmake`, `ninja`, `python`, `nodejs`, `termux-api`, `universal-ctags`, `shellcheck`, `silversearcher-ag`|
 |**CLI-инструменты**|`ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `fzf`, `lazygit`, `yazi` (через TUR)|
 |**Python**|`pynvim`, `black`, `flake8`|
@@ -515,7 +511,7 @@ pkg update -y && pkg install -y git curl && \
 10. **Переключает shell по умолчанию** на Zsh через `chsh`.
 11. **Выводит следующие шаги** (перезапуск Termux, `:PlugInstall` в Vim, `p10k configure`).
 
-Скрипт намеренно консервативен: **бэкапит существующие конфиги** (с именами по метке времени), **защищает каждый сетевой вызов**, **продолжает после сбойного шага** и **ничего не перезаписывает, пока не сделан бэкап**.
+Скрипт намеренно консервативен 🧐 : **бэкапит существующие конфиги** (с именами по метке времени), **защищает каждый сетевой вызов**, **продолжает после сбойного шага** и **ничего не перезаписывает, пока не сделан бэкап**.
 
 ---
 
@@ -528,8 +524,8 @@ pkg update -y && pkg install -y git curl && \
 pkg install -y git curl
 
 # 2. Клонируйте репозиторий
-git clone https://github.com/al-sapsan/mktermx.git
-cd mktermx
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/mktermx
 
 # 3. Сделайте скрипт исполняемым
 chmod +x mktermx.sh
@@ -538,7 +534,7 @@ chmod +x mktermx.sh
 mkdir -p ~/.local/bin
 mv mktermx.sh ~/.local/bin/mktermx
 export PATH="$HOME/.local/bin:$PATH"
-# → добавьте строку export в ~/.bashrc или ~/.zshrc для постоянства
+# → добавьте строку export в ~/.bashrc или ~/.zshrc при необходимости
 ```
 
 После этого инструмент вызывается так:
@@ -549,7 +545,7 @@ mktermx
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому суффикс `.sh` — чисто косметика. Все эти варианты равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — здесь просто косметика. Все следующие варианты запуска равнозначны:
 
 ```bash
 # На уровне пользователя (рекомендуется внутри Termux)
