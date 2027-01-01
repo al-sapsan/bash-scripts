@@ -38,7 +38,7 @@ Interactive Git repository scaffolder — creates a new local repo with a README
 10. **Makes the initial commit** with a message you provide (default: `Initial commit`).
 11. **Prints the repository contents and next steps** (`cd`, `git add`, `git commit`, `git push`).
 
-It is deliberately conservative: **no `cd`**, **no silent overwrites**, **no `rm`**, **no `git init` inside an existing repository**, and **no committing of files it did not create**.
+It is deliberately conservative 🧐 : **no `cd`**, **no silent overwrites**, **no `rm`**, **no `git init` inside an existing repository**, and **no committing of files it did not create**.
 
 ---
 
@@ -48,8 +48,8 @@ It is deliberately conservative: **no `cd`**, **no silent overwrites**, **no `rm
 
 ```bash
 # 1. Clone (or copy the script next to your project)
-git clone https://github.com/al-sapsan/mkrepo.git
-cd mkrepo
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/mkrepo
 
 # 2. Make it executable
 chmod +x mkrepo.sh
@@ -180,11 +180,11 @@ Create initial project structure (src/, tests/, docs/)? [Y/n] y
 ══════════════════════════════════════════════════════════════
 Create a starter file?
 ══════════════════════════════════════════════════════════════
-  8) No starter file
-  9) Bash
-  10) Python
-  11) C / C++
-  12) Rust
+  1) No starter file
+  2) Bash
+  3) Python
+  4) C / C++
+  5) Rust
 Select> 3
 ```
 
@@ -236,7 +236,7 @@ Anything after `--` is treated as the target directory (useful for paths startin
 mkrepo -- -weird-dir
 ```
 
-> **Important:** the **repository name and all yes/no questions are always asked interactively**. `mkrepo` has no non‑interactive “create this exact repo” mode — it requires a TTY on stdin (`stdin is not a TTY; run interactively` otherwise). `--force` only skips the *confirmation* prompt, not the setup questions.
+> **🔥 Important:** the **repository name and all yes/no questions are always asked interactively**. `mkrepo` has no non‑interactive “create this exact repo” mode — it requires a TTY on stdin (`stdin is not a TTY; run interactively` otherwise). `--force` only skips the *confirmation* prompt, not the setup questions.
 
 ### 3.4 Dry run
 
@@ -327,7 +327,7 @@ Directory already exists: /home/me/src/my-new-project
 Use it anyway? Existing files may be overwritten. [y/N]
 ```
 
-Answering `n` (or pressing Enter) aborts without creating anything. Answering `y` proceeds — but **existing files are still not overwritten**: each file is created only if it does not already exist, and skipped ones are printed as `skip (exists)`.
+Answering `n` (or pressing Enter) aborts without creating anything. Answering `y` proceeds — but ⚠️ **existing files are still not overwritten**: each file is created only if it does not already exist, and skipped ones are printed as `skip (exists)`.
 
 ### 3.11 What happens if the target is already a Git repository
 
@@ -491,34 +491,15 @@ This repository pairs with [`mkprj`](https://github.com/al-sapsan/mkprj) — a p
 Use `mkrepo` when you just need a repo; use `mkprj` when you need a buildable project.
 
 ---
-
-## Version & author
-
-- **Version:** 2.2 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `mkrepo.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
----
 ---
 
 ## Русская версия
-
-Вот полная русская версия README — структура, кодовые блоки, план создания и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
 
 # mkrepo
 
 Интерактивный генератор Git-репозиториев — создаёт новый локальный репозиторий с README, шаблоном `.gitignore`, опциональной структурой проекта и стартовым файлом за один управляемый диалог.
 
-`mkrepo` спрашивает, где разместить репозиторий, как его назвать и какие необязательные дополнения нужны, а затем показывает **план со всеми файлами и папками**, прежде чем трогать файловую систему. После подтверждения он записывает файлы, инициализирует Git и делает начальный коммит. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
+`mkrepo` запрашивает, где разместить репозиторий, как его назвать и какие необязательные дополнения нужны, а затем показывает **план со всеми файлами и папками**, прежде чем изменять файловую систему. После подтверждения он записывает файлы, инициализирует Git и делает начальный коммит. Интерфейс двуязычный (**English / Русский**), выбор языка сохраняется между запусками.
 
 ---
 
@@ -538,7 +519,7 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 
 ### Что делает каждый запуск
 
-1. **Спрашивает, где** разместить репозиторий (по умолчанию — текущий каталог) и **как его назвать**.
+1. **Запрашивает, где** разместить репозиторий (по умолчанию — текущий каталог) и **как его назвать**.
 2. **Проверяет имя** — только буквы, цифры, `.`, `-`, `_`; должен быть хотя бы один алфавитно-цифровой символ; `.`и `..` отклоняются.
 3. **Задаёт серию вопросов да/нет** про README, `.gitignore` и структуру проекта.
 4. **Показывает план** со списком всех каталогов и файлов, которые будут созданы.
@@ -550,7 +531,7 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 10. **Делает начальный коммит** с заданным вами сообщением (по умолчанию: `Initial commit`).
 11. **Выводит содержимое репозитория и следующие шаги** (`cd`, `git add`, `git commit`, `git push`).
 
-Скрипт намеренно консервативен: **без `cd`**, **без тихих перезаписей**, **без `rm`**, **без `git init` внутри существующего репозитория** и **без коммичивания файлов, которые он не создавал**.
+Скрипт намеренно консервативен 🧐 : **без `cd`**, **без тихих перезаписей**, **без `rm`**, **без `git init` внутри существующего репозитория** и **без коммичивания файлов, которые он не создавал**.
 
 ---
 
@@ -560,8 +541,8 @@ Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
 
 ```bash
 # 1. Клонируйте (или скопируйте скрипт рядом со своим проектом)
-git clone https://github.com/al-sapsan/mkrepo.git
-cd mkrepo
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/mkrepo
 
 # 2. Сделайте исполняемым
 chmod +x mkrepo.sh
@@ -584,7 +565,7 @@ mkrepo
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому суффикс `.sh` — чисто косметика. Все эти варианты равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — здесь просто шаблон. Все следующие варианты равнозначны:
 
 ```bash
 # На уровне пользователя
@@ -610,7 +591,7 @@ rm -f ~/.config/mkrepo/lang      # опционально — удаляет с�
 
 ## 2. Зависимости
 
-`mkrepo` требует совсем немного. Строго обязателен только `git`.
+`mkrepo` требует строго обязателено только `git`.
 
 ### Обязательные
 
@@ -642,7 +623,7 @@ sudo zypper install git
 brew install git
 ```
 
-Если `git` отсутствует, `mkrepo` сразу завершается с ошибкой `git not found; install git and retry.`
+Если `git` отсутствует, `mkrepo` сразу завершается с ошибкой `git не найден; установите git и повторите.`
 
 > **Примечание:** `mkrepo` использует `git -C <path>` для всех Git-операций, поэтому никогда не меняет рабочий каталог вашего шелла.
 
@@ -663,7 +644,7 @@ brew install git
 
 ## 3. Использование
 
-### 3.1 Интерактивный сценарий
+### 3.1 Интерактивный сценарий (пример):
 
 ```bash
 mkrepo
@@ -672,13 +653,13 @@ mkrepo
 Вас проведут через короткую серию вопросов:
 
 ```
-Where should the repository be created? [default: current directory] ~/src
-Repository name: my-new-project
-Create README.md? [Y/n] y
-Short project description (optional): A small demo repository
-Create .gitignore? [Y/n] y
+Где создать репозиторий? [по умолчанию: текущий каталог] ~/src
+Имя репозитория: my-new-project
+Создать README.md? [Y/n] y
+Краткое описание проекта (необязательно): A small demo repository
+Создать .gitignore? [Y/n] y
 ══════════════════════════════════════════════════════════════
-Choose a .gitignore template:
+Выберите шаблон .gitignore:
 ══════════════════════════════════════════════════════════════
   1) Python
   2) Node.js
@@ -686,26 +667,26 @@ Choose a .gitignore template:
   4) Go
   5) Rust
   6) C / C++
-  7) Custom (enter lines, empty line to finish)
-Select> 1
-Create initial project structure (src/, tests/, docs/)? [Y/n] y
+  7) Свой (вводите строки, пустая строка — конец)
+Выбор> 1
+Создать структуру проекта (src/, tests/, docs/)? [Y/n] y
 ══════════════════════════════════════════════════════════════
-Create a starter file?
+Создать стартовый файл?
 ══════════════════════════════════════════════════════════════
-  8) No starter file
-  9) Bash
-  10) Python
-  11) C / C++
-  12) Rust
-Select> 3
+  1) Без стартового файла
+  2) Bash
+  3) Python
+  4) C / C++
+  5) Rust
+Выбор> 3
 ```
 
 Затем выводится **план**:
 
 ```
-📋 Repository creation plan
-Location: /home/me/src/my-new-project
-Files and folders to create:
+📋 План создания репозитория
+Расположение: /home/me/src/my-new-project
+Файлы и каталоги к созданию:
   📁 /home/me/src/my-new-project
   📄 /home/me/src/my-new-project/README.md
   📄 /home/me/src/my-new-project/.gitignore
@@ -714,7 +695,7 @@ Files and folders to create:
   📁 /home/me/src/my-new-project/docs
   📄 /home/me/src/my-new-project/src/main.py (starter: python)
 
-Proceed and create the repository? [Y/n] y
+Создать репозиторий? [Y/n] y
 ```
 
 Затем создаются файлы, инициализируется Git и запрашивается сообщение начального коммита (по умолчанию `Initial commit`).
@@ -748,9 +729,9 @@ Usage: mkrepo [options] [directory]
 mkrepo -- -weird-dir
 ```
 
-> **Важно:** **имя репозитория и все вопросы да/нет всегда запрашиваются интерактивно**. У `mkrepo` нет неинтерактивного режима «создай вот такой репозиторий» — ему нужен TTY на stdin (иначе: `stdin is not a TTY; run interactively`). `--force` пропускает только запрос _подтверждения_, но не вопросы настройки.
+> **🔥 Важно:** **имя репозитория и все вопросы да/нет всегда запрашиваются интерактивно**. У `mkrepo` нет неинтерактивного режима «создай вот такой репозиторий» — ему нужен TTY на stdin (иначе: `stdin не является TTY; передайте --lang и аргументы явно`). `--force` пропускает только запрос _подтверждения_, но не вопросы настройки.
 
-### 3.4 Сухой запуск (dry run)
+### 3.4 Пробный запуск (dry run)
 
 Посмотреть план без изменений на файловой системе:
 
@@ -759,7 +740,7 @@ mkrepo --dry-run
 mkrepo -n ~/src
 ```
 
-Вы по-прежнему отвечаете на все вопросы настройки и видите полный план, но ничего не создаётся, а скрипт завершается сообщением `DRY RUN — nothing was created.`
+Вы по-прежнему отвечаете на все вопросы настройки и видите полный план, но ничего не создаётся, а скрипт завершается сообщением `ПРОБНЫЙ ЗАПУСК — ничего не создано.`
 
 ### 3.5 Режим force
 
@@ -769,7 +750,7 @@ mkrepo -n ~/src
 mkrepo --force
 ```
 
-Вопросы настройки всё равно появляются. `--force` лишь автоматически отвечает `Proceed and create the repository? [Y/n]`.
+Вопросы настройки всё равно появляются. `--force` лишь автоматически отвечает `Создать репозиторий? [Y/n]`.
 
 ### 3.6 Управление языком
 
@@ -799,7 +780,7 @@ mkrepo --lang=ru            # форма --lang=… тоже поддержив�
 Недопустимые имена завершают работу с сообщением:
 
 ```
-Invalid repository name: .. (letters, digits, dot, dash, underscore only; must not be '.' or '..').
+Неверное имя репозитория: ... (только буквы, цифры, точка, дефис, подчёркивание; не может быть '.' или '..')..
 ```
 
 ### 3.8 Семь шаблонов `.gitignore`
@@ -835,18 +816,18 @@ Invalid repository name: .. (letters, digits, dot, dash, underscore only; must n
 Если `$TARGET_DIR/$REPO_NAME` уже существует, будет задан вопрос:
 
 ```
-Directory already exists: /home/me/src/my-new-project
-Use it anyway? Existing files may be overwritten. [y/N]
+Каталог уже существует: /home/me/src/my-new-project
+Использовать его? Существующие файлы могут быть перезаписаны. [y/N]
 ```
 
-Ответ `n` (или просто Enter) прерывает работу без создания чего-либо. Ответ `y` продолжит выполнение — но **существующие файлы всё равно не перезаписываются**: каждый файл создаётся только при его отсутствии, а пропущенные выводятся как `skip (exists)`.
+Ответ `n` (или просто Enter) прерывает работу без создания чего-либо. Ответ `y` продолжит выполнение — но ⚠️ **существующие файлы всё равно не перезаписываются**: каждый файл создаётся только при его отсутствии, а пропущенные выводятся как `skip (exists)`.
 
 ### 3.11 Если цель — уже Git-репозиторий
 
 Если существует `$FULL_PATH/.git`, `mkrepo` полностью пропускает `git init`, `git add` и `git commit` и выводит:
 
 ```
-Git repository already exists; skipping init.
+Git-репозиторий уже существует; инициализация пропущена.
 ```
 
 Это защищает от случайного закоммичивания ваших прежних незакоммиченных изменений.
@@ -872,16 +853,16 @@ git config --global user.name  "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-Если коммит не удаётся, `mkrepo` выводит `git commit failed (check user.name / user.email in git config).`и продолжает работу (файлы всё равно создаются).
+Если коммит не удаётся, `mkrepo` выводит `git commit не удался (проверьте user.name / user.email в git config).`и продолжает работу (файлы всё равно создаются).
 
 ### 3.14 Итоговая сводка
 
 После успешного запуска `mkrepo` выводит путь к репозиторию, список каталога (`ls -la`) и следующие шаги:
 
 ```
-Repository summary
-Location: /home/me/src/my-new-project
-Contents:
+Итог по репозиторию
+Расположение: /home/me/src/my-new-project
+Содержимое:
 total 8
 drwxr-xr-x  4 me me  128 Dec 30 12:00 .
 drwxr-xr-x  3 me me   96 Dec 30 11:59 ..
@@ -892,7 +873,7 @@ drwxr-xr-x  2 me me   64 Dec 30 12:00 docs
 drwxr-xr-x  2 me me   64 Dec 30 12:00 src
 drwxr-xr-x  2 me me   64 Dec 30 12:00 tests
 
-Next steps:
+Дальнейшие шаги:
   cd /home/me/src/my-new-project
   git add .
   git commit -m 'Your message'
@@ -903,45 +884,45 @@ Next steps:
 
 ```bash
 $ mkrepo
-Where should the repository be created? [default: current directory]
-Repository name: notes
-Create README.md? [Y/n] y
-Short project description (optional):
-Create .gitignore? [Y/n] n
-Create initial project structure (src/, tests/, docs/)? [Y/n] n
+Где создать репозиторий? [по умолчанию: текущий каталог]
+Имя репозитория: notes
+Создать README.md? [Y/n] y
+Краткое описание проекта (необязательно):
+Создать .gitignore? [Y/n] n
+Создать структуру проекта (src/, tests/, docs/)? [Y/n] n
 
-📋 Repository creation plan
-Location: /home/me/notes
-Files and folders to create:
+📋 План создания репозитория
+Расположение: /home/me/notes
+Файлы и каталоги к созданию:
   📁 /home/me/notes
   📄 /home/me/notes/README.md
 
-Proceed and create the repository? [Y/n] y
-📦 Creating repository...
+Создать репозиторий? [Y/n] y
+📦 Создание репозитория...
 ✓ created /home/me/notes
 ✓ created /home/me/notes/README.md
-Initializing Git repository...
-Creating initial commit...
-Initial commit message [default: Initial commit]:
-✓ Initial commit created: Initial commit
+Инициализация Git-репозитория...
+Создание первого коммита...
+Сообщение первого коммита [по умолчанию: Initial commit]:
+✓ Первый коммит создан: Initial commit
 ```
 
 ### 3.16 Пример: Python-репозиторий со стартовым файлом (сначала dry run)
 
 ```bash
 $ mkrepo --dry-run ~/src
-Where should the repository be created? [default: current directory] ~/src
-Repository name: py-demo
-Create README.md? [Y/n] y
-Short project description (optional): A Python demo
-Create .gitignore? [Y/n] y
-Select> 1
-Create initial project structure (src/, tests/, docs/)? [Y/n] y
-Select> 3
+Где создать репозиторий? [по умолчанию: текущий каталог] ~/src
+Имя репозитория: py-demo
+Создать README.md? [Y/n] y
+Краткое описание проекта (необязательно): A Python demo
+Создать .gitignore? [Y/n] y
+Выбор> 1
+Создать структуру проекта (src/, tests/, docs/)? [Y/n] y
+Выбор> 3
 
-📋 Repository creation plan
-Location: /home/me/src/py-demo
-Files and folders to create:
+📋 План создания репозитория
+Расположение: /home/me/src/py-demo
+Файлы и каталоги к созданию:
   📁 /home/me/src/py-demo
   📄 /home/me/src/py-demo/README.md
   📄 /home/me/src/py-demo/.gitignore
@@ -950,7 +931,7 @@ Files and folders to create:
   📁 /home/me/src/py-demo/docs
   📄 /home/me/src/py-demo/src/main.py (starter: python)
 
-DRY RUN — nothing was created.
+ПРОБНЫЙ ЗАПУСК — ничего не создано.
 ```
 
 Перезапустите без `--dry-run`, чтобы создать всё по-настоящему.
@@ -968,14 +949,14 @@ DRY RUN — nothing was created.
 
 |Симптом|Решение|
 |---|---|
-|`git not found; install git and retry.`|Установите `git` (см. §2).|
-|`stdin is not a TTY; run interactively`|Вы передали что-то в `mkrepo` через пайп или запустили без терминала. Все вопросы настройки требуют интерактивного ввода.|
-|`Invalid repository name: …`|В имени есть символы, кроме букв/цифр/`.`/`-`/`_`, либо это `.` / `..` / только точки и дефисы. См. §3.7.|
-|`git commit failed (check user.name / user.email in git config).`|Выполните `git config --global user.name "…"` и `git config --global user.email "…"` (см. §3.13).|
-|`Directory already exists: …`, затем прерывание|Вы ответили `n` на вопрос _Use it anyway?_. Перезапустите и ответьте `y` либо выберите другое имя.|
+|`git не найден; установите git и повторите.`|Установите `git` (см. §2).|
+|`stdin не является TTY; запускайте интерактивно`|Вы передали что-то в `mkrepo` через пайп или запустили без терминала. Все вопросы настройки требуют интерактивного ввода.|
+|`Неверное имя репозитория: …`|В имени есть символы, кроме букв/цифр/`.`/`-`/`_`, либо это `.` / `..` / только точки и дефисы. См. §3.7.|
+|`git commit не удался (проверьте user.name / user.email в git config).`|Выполните `git config --global user.name "…"` и `git config --global user.email "…"` (см. §3.13).|
+|`Каталог уже существует: …`, затем прерывание|Вы ответили `n` на вопрос _Use it anyway?_. Перезапустите и ответьте `y` либо выберите другое имя.|
 |Файлы помечены как `skip (exists)`|`mkrepo` никогда не перезаписывает существующие файлы. Удалите или переместите файл, если хотите его перегенерировать.|
-|`Git repository already exists; skipping init.`|В целевом каталоге уже был `.git`. `mkrepo` его не тронул. Удалите `.git`, если нужна новая история.|
-|`Nothing to commit (no changes staged).`|Под выборочный список стейджинга ничего не попало. Либо файлы уже существовали (нового не создалось), либо в каталоге только посторонние файлы. Стейджьте их вручную через `git add`.|
+|`Git-репозиторий уже существует; инициализация пропущена.`|В целевом каталоге уже был `.git`. `mkrepo` его не тронул. Удалите `.git`, если нужна новая история.|
+|`Нечего коммитить (нет изменений в индексе).`|Под выборочный список стейджинга ничего не попало. Либо файлы уже существовали (нового не создалось), либо в каталоге только посторонние файлы. Стейджьте их вручную через `git add`.|
 |`WARN: missing RU translations for: …` в stderr|Ключ сообщения есть в одной языковой таблице, но отсутствует в другой. Безвредно; ключ отобразится своим буквальным именем. Пожалуйста, создайте issue.|
 
 ### 3.19 Использование `mkrepo` из других скриптов
@@ -986,11 +967,11 @@ DRY RUN — nothing was created.
 - используйте `--dry-run` для предпросмотра, либо
 - копируйте файлы шаблонов напрямую при массовом создании репозиториев.
 
-`--force` безопасен в CI, если TTY у вас _есть_ (например, псевдотерминал), а `--dry-run` безопасен где угодно.
+`--force` безопасен в CI, если у вас _есть_ TTY (например, псевдотерминал), а `--dry-run` безопасен при любом сценарии применения.
 
 ### 3.20 Связь с `mkprj`
 
-Этот репозиторий составляет пару с [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj) — генератором каркасов проектов для Bash, C, C++, Python и Rust, который создаёт **языкоспецифичную** структуру проекта плюс `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
+Этот репозиторий составляет пару с [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — генератором проектов для Bash, C, C++, Python и Rust, который создаёт **языкоспецифичную** структуру проекта плюс `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
 
 ||`mkrepo`|`mkprj`|
 |---|---|---|
@@ -1004,25 +985,9 @@ DRY RUN — nothing was created.
 
 ---
 
-## Версия и автор
-
-- **Версия:** 2.2 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `mkrepo.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
-
----
-
-Как и в предыдущих двух README:
-
-1. **Весь вывод программы** (`Repository creation plan`, `Where should the repository be created?`, `DRY RUN — nothing was created.` и т. д.) оставил в оригинале — это дословные строки скрипта, а не текст README. Кстати, в примере §3.16 в английской версии вывод `Select> 1` идёт сразу после вопроса о `.gitignore` — похоже, пропущена строка вопроса `Create initial project structure?` перед меню шаблонов. Стоит сверить с реальным поведением скрипта.
-2. **В §3.20 таблица сравнения** — заголовки строк переведены, а имена инструментов и форматы файлов оставлены как есть.
-
-Четвёртый проект в серии, кстати. Если дальше будет ещё README в том же стиле — присылайте, правила уже отработаны. И предложение про сборку всех переводов в `README.ru.md` с перекрёстными ссылками по-прежнему в силе.
