@@ -348,24 +348,60 @@ The `~/.zshrc` written by the script includes:
 
 Every external tool is guarded with `command -v` or `[[ -d ]]`, so a missing binary does **not** spam errors on every shell startup.
 
-### 3.13 The generated Vim configuration
+## 3.13 Generated Vim Configuration
 
-`~/.vimrc` uses **vim‑plug** and installs 12 plugins:
+`~/.vimrc` uses **vim-plug** and installs 21 plugins:
 
-| Plugin | Purpose |
-|--------|---------|
-| `vim-airline/vim-airline` | statusline |
-| `preservim/nerdtree` | file tree |
-| `morhetz/gruvbox` | colorscheme |
-| `junegunn/fzf` + `fzf.vim` | fuzzy finder |
-| `jiangmiao/auto-pairs` | bracket autopairs |
-| `tpope/vim-commentary` | comment toggling |
-| `tpope/vim-fugitive` | Git integration |
-| `airblade/vim-gitgutter` | inline diff markers |
-| `neoclide/coc.nvim` | LSP via coc (Python / sh / json extensions) |
-| `dense-analysis/ale` | linting (flake8, shellcheck) |
-| `preservim/tagbar` | ctags browser |
-| `voldikss/vim-floaterm` | floating terminal |
+**UI and themes**
+
+|Plugin|Purpose|
+|---|---|
+|`vim-airline/vim-airline`|status line|
+|`vim-airline/vim-airline-themes`|themes for the status line|
+|`preservim/nerdtree`|file tree|
+|`ryanoasis/vim-devicons`|file icons in NERDTree and airline|
+|`morhetz/gruvbox`|color scheme|
+|`kien/rainbow_parentheses.vim`|coloring for nested brackets|
+|`junegunn/fzf`|fuzzy search (the binary is installed on first run via `fzf#install()`)|
+|`junegunn/fzf.vim`|fzf integration with Vim (`:Files`, `:Rg`, etc.)|
+|`jiangmiao/auto-pairs`|auto-pairs for brackets and quotes|
+|`tpope/vim-commentary`|comment toggling (`gc`)|
+|`voldikss/vim-floaterm`|floating terminal|
+
+**Git**
+
+|Plugin|Purpose|
+|---|---|
+|`tpope/vim-fugitive`|Git integration (`:Gstatus`, `:Gblame`)|
+|`airblade/vim-gitgutter`|diff markers in the sign column|
+
+**Python and development**
+
+|Plugin|Purpose|
+|---|---|
+|`preservim/tagbar`|ctags browser (file symbols)|
+|`jeetsukumaran/vim-pythonsense`|Python text objects (class, function, import)|
+|`psf/black`|auto-formatting via Black|
+
+**Testing**
+
+|Plugin|Purpose|
+|---|---|
+|`vim-test/vim-test`|running tests from Vim (`:TestFile`, `:TestNearest`)|
+
+**Linting and LSP**
+
+|Plugin|Purpose|
+|---|---|
+|`dense-analysis/ale`|linting (flake8, shellcheck)|
+|`neoclide/coc.nvim`|LSP via coc (Python / sh / json extensions), pinned to the `release` branch|
+
+**Shell and Bash**
+
+|Plugin|Purpose|
+|---|---|
+|`WolfgangMehner/bash-support`|templates and helper for Bash scripts|
+|`koalaman/shellcheck`|wrapper for running the shellcheck static analyzer|
 
 Leader is **space**. Common keymaps:
 
@@ -813,24 +849,60 @@ mktermx --force
 
 ### 3.13 Сгенерированная конфигурация Vim
 
-`~/.vimrc` использует **vim-plug** и ставит 12 плагинов:
+`~/.vimrc` использует **vim-plug** и ставит 21 плагин:
+
+**UI и темы**
 
 |Плагин|Назначение|
 |---|---|
 |`vim-airline/vim-airline`|статусная строка|
+|`vim-airline/vim-airline-themes`|темы для статусной строки|
 |`preservim/nerdtree`|дерево файлов|
+|`ryanoasis/vim-devicons`|иконки файлов в NERDTree и airline|
 |`morhetz/gruvbox`|цветовая схема|
-|`junegunn/fzf` + `fzf.vim`|нечёткий поиск|
-|`jiangmiao/auto-pairs`|автопары скобок|
-|`tpope/vim-commentary`|переключение комментариев|
-|`tpope/vim-fugitive`|интеграция с Git|
-|`airblade/vim-gitgutter`|маркеры diff в строке|
-|`neoclide/coc.nvim`|LSP через coc (расширения Python / sh / json)|
-|`dense-analysis/ale`|линтинг (flake8, shellcheck)|
-|`preservim/tagbar`|браузер ctags|
+|`kien/rainbow_parentheses.vim`|раскраска вложенных скобок|
+|`junegunn/fzf`|нечёткий поиск (бинарник устанавливается при первом запуске через `fzf#install()`)|
+|`junegunn/fzf.vim`|интеграция fzf с Vim (`:Files`, `:Rg` и т. д.)|
+|`jiangmiao/auto-pairs`|автопары скобок и кавычек|
+|`tpope/vim-commentary`|переключение комментариев (`gc`)|
 |`voldikss/vim-floaterm`|плавающий терминал|
 
-Лидер — **пробел**. Частые кеймапы:
+**Git**
+
+|Плагин|Назначение|
+|---|---|
+|`tpope/vim-fugitive`|интеграция с Git (`:Gstatus`, `:Gblame`)|
+|`airblade/vim-gitgutter`|маркеры diff в строке знаков|
+
+**Python и разработка**
+
+|Плагин|Назначение|
+|---|---|
+|`preservim/tagbar`|браузер ctags (символы файла)|
+|`jeetsukumaran/vim-pythonsense`|текстовые объекты Python (класс, функция, импорт)|
+|`psf/black`|автоформатирование через Black|
+
+**Тестирование**
+
+|Плагин|Назначение|
+|---|---|
+|`vim-test/vim-test`|запуск тестов из Vim (`:TestFile`, `:TestNearest`)|
+
+**Линтинг и LSP**
+
+|Плагин|Назначение|
+|---|---|
+|`dense-analysis/ale`|линтинг (flake8, shellcheck)|
+|`neoclide/coc.nvim`|LSP через coc (расширения Python / sh / json), установлен на ветке `release`|
+
+**Shell и Bash**
+
+|Плагин|Назначение|
+|---|---|
+|`WolfgangMehner/bash-support`|шаблоны и помощник для Bash-скриптов|
+|`koalaman/shellcheck`|обёртка для запуска статического анализатора shellcheck|
+
+Лидер клавиша — **пробел**. Частые кеймапы:
 
 |Клавиша|Действие|
 |---|---|
