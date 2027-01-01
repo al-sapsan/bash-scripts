@@ -447,18 +447,18 @@ pkg update -y && pkg install -y git curl && \
   ~/mktermx/mktermx.sh --force
 ```
 
-### 3.17 Relationship to the other tools in this org
+### 3.17 Relationship to the other tools
 
-`mktermx` is one of four small Bash utilities by the same author:
+`mktermx` is one of four small Bash utilities:
 
 | Tool | What it does |
 |------|--------------|
 | **`mktermx`** (this) | Termux workflow setup — Zsh, Vim, Neovim, embedded/robotics tools |
-| [`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding (README, `.gitignore`, structure, starter) |
-| [`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
+| [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding (README, `.gitignore`, structure, starter) |
+| [`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
-`mktermx` is the odd one out: it **installs packages** and **writes configs**, whereas the others only **create files** in a target directory. Use `mktermx` once per device to bootstrap the environment; use the others whenever you start a new project or repository.
+Use `mktermx` during the Android setup to provision the environment, and run the remaining scripts as needed.
 
 ---
 ---
@@ -912,16 +912,16 @@ pkg update -y && pkg install -y git curl && \
 
 ### 3.17 Связь с другими инструментами этой организации
 
-`mktermx` — один из четырёх небольших Bash-утилит того же автора:
+`mktermx` — один из четырёх небольших Bash-утилит:
 
 |Инструмент|Что делает|
 |---|---|
-|**`mktermx`** (этот)|настройка Termux-workflow — Zsh, Vim, Neovim, embedded/робототехника|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/al-sapsan/mkprj)|каркасы языковых проектов (Bash, C, C++, Python, Rust)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo)|каркасы Git-репозиториев (README, `.gitignore`, структура, стартовый файл)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|**`mktermx`** (этот скрипт)|настройка Termux-workflow — Zsh, Vim, Neovim, embedded/робототехника|
+|[`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|создание проектов (Bash, C, C++, Python, Rust)|
+|[`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев (README, `.gitignore`, структура, стартовый файл)|
+|[`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
-`mktermx` — исключение в серии: он **устанавливает пакеты** и **пишет конфиги**, тогда как остальные только **создают файлы** в целевом каталоге. Используйте `mktermx` один раз на устройство, чтобы поднять среду; остальные — всякий раз, когда начинаете новый проект или репозиторий.
+Используйте `mktermx` при установке на Android-устройство, чтобы поднять среду, а остальные скрипты по мере необходимости.
 
 ---
 
