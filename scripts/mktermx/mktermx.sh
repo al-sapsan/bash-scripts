@@ -589,19 +589,33 @@ backup_path "$HOME/.vimrc" || true
 cat > "$HOME/.vimrc" <<'EOF'
 filetype off
 call plug#begin('~/.vim/plugged')
+" --- UI & Themes ---
 Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
 Plug 'preservim/nerdtree'
+Plug 'ryanoasis/vim-devicons'
 Plug 'morhetz/gruvbox'
+Plug 'kien/rainbow_parentheses.vim'
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
 Plug 'jiangmiao/auto-pairs'
 Plug 'tpope/vim-commentary'
+" --- Git ---
 Plug 'tpope/vim-fugitive'
 Plug 'airblade/vim-gitgutter'
-Plug 'neoclide/coc.nvim', { 'branch': 'release' }
-Plug 'dense-analysis/ale'
-Plug 'preservim/tagbar'
 Plug 'voldikss/vim-floaterm'
+" --- Python & Development ---
+Plug 'preservim/tagbar'
+Plug 'jeetsukumaran/vim-pythonsense'
+Plug 'psf/black'
+" --- Testing ---
+Plug 'vim-test/vim-test'
+" --- Linting и LSP ---
+Plug 'dense-analysis/ale'
+Plug 'neoclide/coc.nvim', { 'branch': 'release' }
+" --- Shell & Bash ---
+Plug 'WolfgangMehner/bash-support'
+Plug 'koalaman/shellcheck'
 call plug#end()
 
 let mapleader = " "
