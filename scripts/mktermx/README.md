@@ -327,7 +327,7 @@ You end up with a fresh set of `.bak.*` files alongside the new configs; the old
 | **macOS** | Same as desktop Linux. `pkg` steps fail; configs written. |
 | **WSL** | Same as desktop Linux. |
 
-The **Zsh / Vim / Neovim config files** are portable — they work on any Unix‑like system. Only the **package installation** step is Termux‑specific.
+> 🔥 The **Zsh / Vim / Neovim config files** are portable — they work on any Unix‑like system. Only the **package installation** step is Termux‑specific.
 
 ### 3.12 The generated Zsh configuration
 
@@ -750,7 +750,7 @@ mktermx --debug
 
 `p10k configure` можно пропустить, если нравится конфиг по умолчанию из `~/.zshrc` — приглашение уже рендерится с разумными `LEFT_PROMPT_ELEMENTS` и `RIGHT_PROMPT_ELEMENTS`.
 
-> На данном этапе возможны различные ошибки и сообщения, но они уже не относятся к работе самого скрипта и решаются знаниями и умениями пользователя. 
+> На данном этапе возможны различные ошибки и сообщения, но они уже не относятся к работе самого скрипта, а решаются знаниями и умениями пользователя. 
 
 ### 3.9 Пример: свежая установка Termux
 
@@ -768,7 +768,7 @@ chmod +x mktermx.sh
 
 ### 3.10 Пример: повторный запуск после частичного сбоя
 
-Если сбойный сетевой шаг и хотите повторить:
+Если сбоил сетевой шаг и хотите повторить:
 
 ```bash
 mktermx --force
@@ -790,7 +790,7 @@ mktermx --force
 |**macOS**|То же, что десктопный Linux. Шаги `pkg` упадут; конфиги будут записаны.|
 |**WSL**|То же, что десктопный Linux.|
 
-**Конфиг-файлы Zsh / Vim / Neovim** переносимы — работают на любой Unix-подобной системе. Только шаг **установки пакетов** специфичен для Termux.
+> 🔥 **Конфиг-файлы Zsh / Vim / Neovim** переносимы — работают на любой Unix-подобной системе. Только шаг **установки пакетов** специфичен для Termux.
 
 ### 3.12 Сгенерированная конфигурация Zsh
 
