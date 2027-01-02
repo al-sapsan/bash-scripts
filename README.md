@@ -58,6 +58,7 @@ cat README.md
 
 ---
 ---
+---
 
 # Коллекция bash-скриптов
 
@@ -117,11 +118,15 @@ cd scripts/<имя-скрипта>
 cat README.md
 ```
 
+
 ---
+
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
 Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
+
+---
 
