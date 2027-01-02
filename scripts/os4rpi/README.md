@@ -1,6 +1,6 @@
 
 
-[Русская версия](#русская-версия)
+[Русская версия](#скрипт-os4rpi)
 
 # os4rpi
 
@@ -588,32 +588,10 @@ Note that `--force` does **not** skip the root guard, so the runcmd must execute
 `os4rpi` and `mktermx` are the two **environment‑setup** scripts — the others either scaffold files (`mkprj`, `mkrepo`) or operate on existing files (`old2rm`, `aud4sec`). `os4rpi` is the only one that **modifies system configuration** (netplan, `/etc/hosts`, `/boot/firmware/config.txt`, `chsh`), which is why it is the most defensive about root, backups, and validation.
 
 ---
-
-## Version & author
-
-- **Version:** 2.3 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `os4rpi.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
-
-
 ---
 ---
 
-## Русская версия
-
-Вот полная русская версия README — структура, кодовые блоки, YAML-фрагменты, таблицы и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
-
-# os4rpi
+# Скрипт os4rpi
 
 Базовая настройка лабораторного узла на Raspberry Pi 5 с **Ubuntu 24.04** — hostname, статический IP, SSH с парольной аутентификацией, `/etc/hosts`, управление вентилятором, базовые пакеты, Zsh + Oh My Zsh, CLI-инструменты, опциональные конфиги с лабораторного сервера и I2C.
 
@@ -1225,5 +1203,4 @@ Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
 
 ---
-
 
