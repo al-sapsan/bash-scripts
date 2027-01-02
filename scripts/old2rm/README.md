@@ -922,7 +922,7 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (AlэSapsan)
 ```
 ---
 
