@@ -519,11 +519,15 @@ done
 |Библиотеки не найдены|`find_libraries` ищет только в **текущем каталоге**. Сначала перейдите (`cd`) в дерево, которое хотите проверить.|
 
 
+
 ---
+
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
 Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
+
+---
 
