@@ -538,7 +538,7 @@ pack2rm --force --rebuild --no-apt '^experimental_'
 | Tool | What it does |
 |------|--------------|
 | **`pack2rm`** (this) | Remove ROS 2 packages from a colcon workspace, safely |
-| [`os4rpi`](https://github.com/al-sapsan/os4rpi) | Raspberry Pi 5 + Ubuntu 24.04 lab node setup (including ROS 2 Jazzy) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`os4rpi`](https://github.com/al-sapsan/os4rpi) | Raspberry Pi 5 + Ubuntu 24.04 lab node setup (including ROS 2 Jazzy) |
 | [`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup |
 | [`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding |
 | [`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
