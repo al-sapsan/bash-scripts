@@ -512,9 +512,9 @@ pkg update -y && pkg install -y git curl && \
 | Tool | What it does |
 |------|--------------|
 | **`mktermx`** (this) | Termux workflow setup — Zsh, Vim, Neovim, embedded/robotics tools |
-| [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding (README, `.gitignore`, structure, starter) |
-| [`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding (README, `.gitignore`, structure, starter) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
 Use `mktermx` during the Android setup to provision the environment, and run the remaining scripts as needed.
 
@@ -1032,9 +1032,9 @@ pkg update -y && pkg install -y git curl && \
 |Инструмент|Что делает|
 |---|---|
 |**`mktermx`** (этот скрипт)|настройка Termux-workflow — Zsh, Vim, Neovim, embedded/робототехника|
-|[`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|создание проектов (Bash, C, C++, Python, Rust)|
-|[`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев (README, `.gitignore`, структура, стартовый файл)|
-|[`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|создание проектов (Bash, C, C++, Python, Rust)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев (README, `.gitignore`, структура, стартовый файл)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
 Используйте `mktermx` при установке на Android-устройство, чтобы поднять среду, а остальные скрипты по мере необходимости.
 
