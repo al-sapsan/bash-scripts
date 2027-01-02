@@ -54,8 +54,8 @@ It is deliberately conservative: **backs up cloud‑init netplan**, **validates 
 sudo apt-get install -y git curl
 
 # 2. Clone the repo
-git clone https://github.com/al-sapsan/os4rpi.git
-cd os4rpi
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/os4rpi
 
 # 3. Make the script executable
 chmod +x os4rpi.sh
@@ -579,11 +579,11 @@ Note that `--force` does **not** skip the root guard, so the runcmd must execute
 | Tool | What it does |
 |------|--------------|
 | **`os4rpi`** (this) | Raspberry Pi 5 + Ubuntu 24.04 lab node setup |
-| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
-| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
-| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/old2rm) | Delete files older than N days, safely |
-| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/old2rm) | Delete files older than N days, safely |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
 `os4rpi` and `mktermx` are the two **environment‑setup** scripts — the others either scaffold files (`mkprj`, `mkrepo`) or operate on existing files (`old2rm`, `aud4sec`). `os4rpi` is the only one that **modifies system configuration** (netplan, `/etc/hosts`, `/boot/firmware/config.txt`, `chsh`), which is why it is the most defensive about root, backups, and validation.
 
@@ -643,8 +643,8 @@ Note that `--force` does **not** skip the root guard, so the runcmd must execute
 sudo apt-get install -y git curl
 
 # 2. Клонируйте репозиторий
-git clone https://github.com/al-sapsan/os4rpi.git
-cd os4rpi
+git clone https://github.com/al-sapsan/bash-scripts.git
+cd bash-scripts/scripts/os4rpi
 
 # 3. Сделайте скрипт исполняемым
 chmod +x os4rpi.sh
@@ -664,7 +664,7 @@ os4rpi
 
 ### Переименование скрипта для запуска по имени
 
-Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому суффикс `.sh` — чисто косметика. Все эти варианты равнозначны:
+Скрипт имеет шебанг `#!/usr/bin/env bash` и не зависит от собственного имени файла, поэтому расширение `.sh` — здесь номинально. Все следующие варианты установки и запуска равнозначны:
 
 ```bash
 # На уровне пользователя (рекомендуется на Pi)
@@ -1184,11 +1184,11 @@ runcmd:
 |Инструмент|Что делает|
 |---|---|
 |**`os4rpi`** (этот)|настройка лабораторного узла Raspberry Pi 5 + Ubuntu 24.04|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj)|каркасы языковых проектов (Bash, C, C++, Python, Rust)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo)|каркасы Git-репозиториев|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/old2rm)|безопасное удаление файлов старше N дней|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|каркасы языковых проектов (Bash, C, C++, Python, Rust)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|каркасы Git-репозиториев|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/old2rm)|безопасное удаление файлов старше N дней|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
 `os4rpi` и `mktermx` — два скрипта **настройки окружения**; остальные либо генерируют файлы (`mkprj`, `mkrepo`), либо работают с существующими файлами (`old2rm`, `aud4sec`). `os4rpi` — единственная утилита серии, которая **меняет системную конфигурацию** (netplan, `/etc/hosts`, `/boot/firmware/config.txt`, `chsh`), потому и самая осторожная в отношении root, бэкапов и валидации.
 
