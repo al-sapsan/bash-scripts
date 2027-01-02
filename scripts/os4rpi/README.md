@@ -1214,27 +1214,16 @@ runcmd:
 
 `os4rpi` и `mktermx` — два скрипта **настройки окружения**; остальные либо генерируют файлы (`mkprj`, `mkrepo`), либо работают с существующими файлами (`old2rm`, `aud4sec`). `os4rpi` — единственная утилита серии, которая **меняет системную конфигурацию** (netplan, `/etc/hosts`, `/boot/firmware/config.txt`, `chsh`), потому и самая осторожная в отношении root, бэкапов и валидации.
 
+
 ---
 
-## Версия и автор
-
-- **Версия:** 2.3 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `os4rpi.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
 
 ---
 
-Привычные два замечания:
 
-1. **Весь вывод программы** (`Setup plan`, `Proceed with setup?`, `Static IP will be applied immediately…`, `⛔️ Step failed:`, `📊 Setup complete` и т. д.) оставлен в оригинале — это дословные строки скрипта. Если скрипт умеет показывать их по-русски, блоки примеров можно заменить русскими копиями, но тогда они обязаны совпадать с реальным поведением байт в байт.
-2. **В §3.18** в моём тексте проскочило английское слово «instructed» («как instructed») — замените на «как указано в сводке». И маленькая правка в §3.3: в блоке help у меня обрезалось слово «диагностики» — должно быть «Включить 'set -x' для диагностики». Поправьте при переносе.
-
-Седьмой README в серии. Если остались ещё — присылайте; предложение про сборку всех переводов в `README.ru.md` с перекрёстными ссылками по-прежнему в силе.
