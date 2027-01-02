@@ -1038,11 +1038,15 @@ pkg update -y && pkg install -y git curl && \
 
 Используйте `mktermx` при установке на Android-устройство, чтобы поднять среду, а остальные скрипты по мере необходимости.
 
+
 ---
 
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
+
+---
+
