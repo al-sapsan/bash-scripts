@@ -411,6 +411,7 @@ Because the type and name prompts are interactive, `mkprj` is not well suited fo
 
 ---
 ---
+---
 
 # Скрипт mkprj
 
