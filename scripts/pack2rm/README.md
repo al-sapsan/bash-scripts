@@ -539,11 +539,11 @@ pack2rm --force --rebuild --no-apt '^experimental_'
 |------|--------------|
 | **`pack2rm`** (this) | Remove ROS 2 packages from a colcon workspace, safely |
 | [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`os4rpi`](https://github.com/al-sapsan/os4rpi) | Raspberry Pi 5 + Ubuntu 24.04 lab node setup (including ROS 2 Jazzy) |
-| [`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup |
-| [`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding |
-| [`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
-| [`old2rm`](https://github.com/al-sapsan/old2rm) | Delete files older than N days, safely |
-| [`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/old2rm) | Delete files older than N days, safely |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
 
 `pack2rm` and `old2rm` are the two **destructive** scripts — the ones that actually delete files. Both go to extra lengths with a plan, a confirmation prompt, and guards against dangerous targets. `os4rpi` sets up the environment `pack2rm` operates in (ROS 2 on a Pi 5); `mkprj` / `mkrepo` scaffold new projects; `mktermx` sets up a development shell on Android; `aud4sec` inspects compiled artifacts.
 
