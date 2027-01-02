@@ -560,11 +560,15 @@ echo $((16#DEADBEEF))                      # 3735928559
 
 `conv4num` предназначен для **интерактивной** работы — когда нужно за один шаг получить оба альтернативных представления, проверку ввода и читаемый результат.
 
+
 ---
 
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
+
+---
+
