@@ -478,7 +478,7 @@ Because the setup prompts are interactive, `mkrepo` is not well suited for unatt
 
 ### 3.20 Relationship to `mkprj`
 
-This repository pairs with [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — a project scaffolder for Bash, C, C++, Python, and Rust that creates a **language‑specific** project layout plus a `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
+This repository pairs with [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — a project scaffolder for Bash, C, C++, Python, and Rust that creates a **language‑specific** project layout plus a `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
 
 | | `mkrepo` | `mkprj` |
 |--|----------|---------|
@@ -970,7 +970,7 @@ $ mkrepo --dry-run ~/src
 
 ### 3.20 Связь с `mkprj`
 
-Этот репозиторий составляет пару с [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — генератором проектов для Bash, C, C++, Python и Rust, который создаёт **языкоспецифичную** структуру проекта плюс `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
+Этот репозиторий составляет пару с [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) — генератором проектов для Bash, C, C++, Python и Rust, который создаёт **языкоспецифичную** структуру проекта плюс `Makefile` / `CMakeLists.txt` / `Cargo.toml` / `pyproject.toml`.
 
 ||`mkrepo`|`mkprj`|
 |---|---|---|
