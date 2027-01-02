@@ -267,6 +267,8 @@ Symbol-count thresholds used for the attack-surface verdict:
 | `WARN: missing RU translations for: …` on stderr | A message key exists in one language table but not the other. Harmless; the key falls back to its literal name. Please open an issue. |
 | No libraries found | `find_libraries` only searches the **current directory**. `cd` into the tree you want to audit first. |
 
+
+---
 ---
 ---
 
