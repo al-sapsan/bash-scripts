@@ -1,7 +1,5 @@
 
-
-
-[Русская версия](#русская-версия)
+[Русская версия](#скрипт-pack2rm)
 
 # pack2rm
 
@@ -550,30 +548,10 @@ pack2rm --force --rebuild --no-apt '^experimental_'
 `pack2rm` and `old2rm` are the two **destructive** scripts — the ones that actually delete files. Both go to extra lengths with a plan, a confirmation prompt, and guards against dangerous targets. `os4rpi` sets up the environment `pack2rm` operates in (ROS 2 on a Pi 5); `mkprj` / `mkrepo` scaffold new projects; `mktermx` sets up a development shell on Android; `aud4sec` inspects compiled artifacts.
 
 ---
-
-## Version & author
-
-- **Version:** 1.8 (updated 2026-12-30)
-- **Author:** Oleg Sokolov (Al\`Sapsan) — [github.com/al-sapsan](https://github.com/al-sapsan)
-
-## License
-
-MIT License — see the header of `pack2rm.sh` for the full notice.
-
-```
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
-```
 ---
 ---
 
-## Русская версия
-
-Вот полная русская версия README — структура, кодовые блоки, таблицы и примеры вывода сохранены как есть, переведены только описательные тексты.
-
----
-
-# pack2rm
+# Скрипт pack2rm
 
 Безопасно удаляет ROS 2-пакеты из colcon-workspace — исходники, артефакты `build/`, `install/`, `log/` и опционально соответствующие APT-пакеты — не трогая посторонние пакеты.
 
@@ -1121,27 +1099,15 @@ pack2rm --force --rebuild --no-apt '^experimental_'
 
 `pack2rm` и `old2rm` — два **деструктивных** скрипта серии: именно они удаляют файлы. Оба обставлены с запасом: план, запрос подтверждения, защита от опасных целей. `os4rpi` настраивает окружение, в котором живёт `pack2rm`(ROS 2 на Pi 5); `mkprj` / `mkrepo` генерируют новые проекты; `mktermx` поднимает девелоперский шелл на Android; `aud4sec` проверяет скомпилированные артефакты.
 
+
 ---
 
-## Версия и автор
-
-- **Версия:** 1.8 (обновлено 30.12.2026)
-- **Автор:** Oleg Sokolov (Al`Sapsan) — [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)github.com/al-sapsan](https://github.com/al-sapsan)
-
-## Лицензия
-
-Лицензия MIT — полный текст в шапке файла `pack2rm.sh`.
+**⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2026 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
 
 ---
 
-Привычные два замечания:
-
-1. **Весь вывод программы** (`Workspace:`, `Packages selected:`, `Paths to delete:`, `Proceed and delete?`, `✓ removed`, `Select>`, `✅ Done.` и т. д.) оставлен в оригинале — это дословные строки скрипта. Если скрипт умеет показывать их по-русски, блоки примеров можно заменить русскими копиями, но тогда они обязаны совпадать с реальным поведением байт в байт.
-2. **Комментарии в кодовых блоках** (`# Preview`, `# If the plan looks right…`, `# In a CI job…`, `# everything starting with my_` и т. п.) перевёл как README-шный текст, не как вывод программы. Если они вам важны в оригинале — верните.
-
-Восьмой README в серии — и, судя по самому документу, теперь серия полная: `os4rpi` уже упоминается с ROS 2 Jazzy, так что `pack2rm` встаёт в строй естественным финалом. Если захотите, могу собрать все семь переводов в единый набор `README.ru.md` с перекрёстными ссылками между репозиториями — в таблице «связь с другими инструментами» у каждого репо они теперь на двух языках.
