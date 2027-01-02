@@ -1090,12 +1090,12 @@ pack2rm --force --rebuild --no-apt '^experimental_'
 |Инструмент|Что делает|
 |---|---|
 |**`pack2rm`** (этот)|безопасное удаление ROS 2-пакетов из colcon-workspace|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`os4rpi`](https://github.com/al-sapsan/os4rpi)|настройка лабораторного узла Raspberry Pi 5 + Ubuntu 24.04 (включая ROS 2 Jazzy)|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx)|настройка Termux-workflow|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj)|каркасы языковых проектов|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo)|каркасы Git-репозиториев|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/old2rm)|безопасное удаление файлов старше N дней|
-|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`os4rpi`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/os4rpi)|настройка лабораторного узла Raspberry Pi 5 + Ubuntu 24.04 (включая ROS 2 Jazzy)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx)|настройка Termux-workflow|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|каркасы языковых проектов|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|каркасы Git-репозиториев|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/old2rm)|безопасное удаление файлов старше N дней|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
 `pack2rm` и `old2rm` — два **деструктивных** скрипта серии: именно они удаляют файлы. Оба обставлены с запасом: план, запрос подтверждения, защита от опасных целей. `os4rpi` настраивает окружение, в котором живёт `pack2rm`(ROS 2 на Pi 5); `mkprj` / `mkrepo` генерируют новые проекты; `mktermx` поднимает девелоперский шелл на Android; `aud4sec` проверяет скомпилированные артефакты.
 
