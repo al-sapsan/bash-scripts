@@ -810,11 +810,15 @@ $ mkprj --dry-run ~/src
 
 `--force` безопасен в CI, если у вас _есть_ TTY (например, псевдотерминал), а `--dry-run` безопасен при всех способах использования.
 
+
 ---
 
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
 ```
 SPDX-License-Identifier: MIT
-Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
+Copyright (c) 2025 Oleg Sokolov (Al'Sapsan)
 ```
+
+---
+
