@@ -579,11 +579,11 @@ Note that `--force` does **not** skip the root guard, so the runcmd must execute
 | Tool | What it does |
 |------|--------------|
 | **`os4rpi`** (this) | Raspberry Pi 5 + Ubuntu 24.04 lab node setup |
-| [`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
-| [`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
-| [`old2rm`](https://github.com/al-sapsan/old2rm) | Delete files older than N days, safely |
-| [`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/mkrepo) | Git repository scaffolding |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`old2rm`](https://github.com/al-sapsan/old2rm) | Delete files older than N days, safely |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/aud4sec) | Security audit for compiled dynamic libraries |
 
 `os4rpi` and `mktermx` are the two **environment‑setup** scripts — the others either scaffold files (`mkprj`, `mkrepo`) or operate on existing files (`old2rm`, `aud4sec`). `os4rpi` is the only one that **modifies system configuration** (netplan, `/etc/hosts`, `/boot/firmware/config.txt`, `chsh`), which is why it is the most defensive about root, backups, and validation.
 
