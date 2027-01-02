@@ -917,7 +917,6 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 `old2rm` — утилита, которая **уничтожает данные**, — потому и написана консервативно: план, запрос подтверждения, защита от опасных целей и лог.
 
 ---
----
 
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
 
@@ -925,4 +924,5 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 SPDX-License-Identifier: MIT
 Copyright (c) 2025 Oleg Sokolov (Al`Sapsan)
 ```
+---
 
