@@ -455,7 +455,7 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 | [`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding |
 | [`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
-`old2rm` is the only one that **destroys data** — which is why it goes to extra lengths with the plan, the confirmation prompt, the dangerous‑target guard, and the log.
+`old2rm` **destroys data** — which is why it goes to extra lengths with the plan, the confirmation prompt, the dangerous‑target guard, and the log.
 
 ---
 ---
@@ -914,8 +914,9 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 |[`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев|
 |[`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
-`old2rm` — единственная утилита серии, которая **уничтожает данные**, — потому и написана с запасом: план, запрос подтверждения, защита от опасных целей и лог.
+`old2rm` — утилита, которая **уничтожает данные**, — потому и написана консервативно: план, запрос подтверждения, защита от опасных целей и лог.
 
+---
 ---
 
 **⚖️ License:** MIT | ⚙️ **Language:** Bash| 👤 **Author:** Oleg Sokolov (Al'Sapsan)
