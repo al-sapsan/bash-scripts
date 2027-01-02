@@ -450,10 +450,10 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 | Tool | What it does |
 |------|--------------|
 | **`old2rm`** (this) | Delete files older than N days, safely |
-| [`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
-| [`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
-| [`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding |
-| [`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx) | Termux workflow setup (Zsh, Vim, Neovim, embedded/robotics tools) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj) | Language project scaffolding (Bash, C, C++, Python, Rust) |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo) | Git repository scaffolding |
+| [![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec) | Security audit for compiled dynamic libraries |
 
 `old2rm` **destroys data** — which is why it goes to extra lengths with the plan, the confirmation prompt, the dangerous‑target guard, and the log.
 
@@ -909,10 +909,10 @@ ls -t ~/.local/state/old2rm/*.log | head -1 | xargs cat
 |Инструмент|Что делает|
 |---|---|
 |**`old2rm`** (этот скрипт)|Безопасное удаление файлов старше N дней|
-|[`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
-|[`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|создание языковых проектов (Bash, C, C++, Python, Rust)|
-|[`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев|
-|[`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mktermx`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mktermx)|настройка Termux-workflow (Zsh, Vim, Neovim, embedded/робототехника)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkprj`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkprj)|создание языковых проектов (Bash, C, C++, Python, Rust)|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`mkrepo`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/mkrepo)|создание Git-репозиториев|
+|[![github.com](https://favicon.yandex.net/favicon/v2/github.com/?size=32&stub=1)`aud4sec`](https://github.com/al-sapsan/bash-scripts/tree/main/scripts/aud4sec)|аудит безопасности скомпилированных динамических библиотек|
 
 `old2rm` — утилита, которая **уничтожает данные**, — потому и написана консервативно: план, запрос подтверждения, защита от опасных целей и лог.
 
