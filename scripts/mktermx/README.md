@@ -1,6 +1,6 @@
 
 
-[Русская версия](#русская-версия)
+[Русская версия](#скрипт-mktermx)
 
 # mktermx
 
@@ -520,10 +520,9 @@ Use `mktermx` during the Android setup to provision the environment, and run the
 
 ---
 ---
+---
 
-## Русская версия
-
-# mktermx
+# Скрипт mktermx
 
 Скрипт настройки Termux в один проход — Zsh + Oh My Zsh + Powerlevel10k, Vim с vim-plug, Neovim с lazy.nvim и тулчейн для embedded/робототехники, всё связанное воедино на Android.
 
